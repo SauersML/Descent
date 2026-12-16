@@ -1425,7 +1425,7 @@ FAMILIES = [
                   "the full whitened Hilbert-Schmidt matrix law and its diagonal face, "
                   "and supplies the nonsingular lag-completion criterion. These named "
                   "experiments do not imply an Edgeworth, monodromy, or universal "
-                  "minimax theorem. The new deterministic C6 arm passed on ACN116 "
+                  "minimax theorem. The new deterministic C6 arm passed on a cluster node "
                   "(2026-08-02): the two-channel precision calculation equalled base "
                   "plus conditional-response innovation to machine precision, and its "
                   "constructed redundant probe added exactly zero. C1-C5 retain the "
