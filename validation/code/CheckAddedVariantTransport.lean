@@ -16,3 +16,7 @@ import Descent.Portability.AddedVariantTransport
 #print axioms Descent.Portability.AddedVariantTransport.target_error_split
 #print axioms Descent.Portability.AddedVariantTransport.single_tag_gain_gt_iff
 #print axioms Descent.Portability.AddedVariantTransport.single_tag_gain_gt_of_weaker
+#print axioms Descent.Portability.AddedVariantTransport.learned_effect_error
+#print axioms Descent.Portability.AddedVariantTransport.learnedGain_eq
+#print axioms Descent.Portability.AddedVariantTransport.learnedGain_ratio
+#print axioms Descent.Portability.AddedVariantTransport.learnedGain_zero

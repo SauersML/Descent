@@ -38,6 +38,11 @@ linkage disequilibrium agrees with the source's.
 * `tag_harms_after_halving`: after `t` further generations of recombination the tag's
   disequilibrium is multiplied by `(1 - c) ^ t`; once that factor is below one half, reading
   the variant through its tag is worse than leaving the variant out.
+* `learnedGain_ratio`: the effect is learned once, at home.  Whatever weight the score has given
+  the variant, by whatever method, its gains in two populations are in the ratio of the
+  variances that the home weights of the tags leave untagged there, provided the joint weight
+  of the tags is known.  So the gain in the target is the gain at home times that ratio, and
+  a variant for which nothing was learned gains nothing anywhere (`learnedGain_zero`).
 * `absent_variant_error`: where the variant is absent, its tags still add noise
   `ρᵀ Σ_T ρ`; the typed variant adds none.
 
@@ -249,6 +254,68 @@ theorem tag_harms_after_halving {ρ c : ℝ} (hρ : ρ ≠ 0) (t : ℕ) :
     nlinarith
 
 end Tags
+
+/-! ### What was learned at home is worth more or less elsewhere -/
+
+section Learned
+
+variable {Ω J : Type*} [Fintype J]
+
+/-- **The error left by a learned effect.**  The genetic value is `γ · X + b z`.  At home the
+tags carry the joint weight `γ + b ρ`, with `ρ` their weights for the variant.  A score that
+gives the variant the weight `b'` and leaves the tags the rest, `γ + (b - b') ρ`, misses in any
+population `(b - b')²` times the variance that the home weights leave untagged there. -/
+theorem learned_effect_error (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ) (γ ρ : J → ℝ)
+    (b b' : ℝ) :
+    E (fun ω ↦ (dot γ (X ω) + b * z ω
+        - (dot (fun j ↦ γ j + (b - b') * ρ j) (X ω) + b' * z ω)) ^ 2)
+      = (b - b') ^ 2 * expMse E z (linScore ρ X) := by
+  unfold expMse linScore
+  rw [← E.smul_eval]
+  refine congrArg E (funext fun ω ↦ ?_)
+  have hsplit : dot (fun j ↦ γ j + (b - b') * ρ j) (X ω)
+      = dot γ (X ω) + (b - b') * dot ρ (X ω) := by
+    simp only [dot, Core.innerSum, add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
+  rw [hsplit]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  ring
+
+/-- What typing the variant gains in the population `E` when the score has learned the weight
+`b'` for it: the error of the score without the variant less the error of the score with it. -/
+def learnedGain (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ) (γ ρ : J → ℝ)
+    (b b' : ℝ) : ℝ :=
+  E (fun ω ↦ (dot γ (X ω) + b * z ω
+      - (dot (fun j ↦ γ j + (b - 0) * ρ j) (X ω) + 0 * z ω)) ^ 2)
+    - E (fun ω ↦ (dot γ (X ω) + b * z ω
+      - (dot (fun j ↦ γ j + (b - b') * ρ j) (X ω) + b' * z ω)) ^ 2)
+
+/-- The gain is a number of the training alone times the variance that the home weights leave
+untagged where the score is used. -/
+theorem learnedGain_eq (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ) (γ ρ : J → ℝ)
+    (b b' : ℝ) :
+    learnedGain E X z γ ρ b b'
+      = (b ^ 2 - (b - b') ^ 2) * expMse E z (linScore ρ X) := by
+  unfold learnedGain
+  rw [learned_effect_error, learned_effect_error]
+  ring
+
+/-- **Gains stand in the ratio of the untagged variances.**  Whatever weight the score has
+learned for the variant, its gains in two populations are in the ratio of the variances that
+the home weights of the tags leave untagged in them. -/
+theorem learnedGain_ratio (E_S E_T : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ)
+    (γ ρ : J → ℝ) (b b' : ℝ) :
+    learnedGain E_T X z γ ρ b b' * expMse E_S z (linScore ρ X)
+      = learnedGain E_S X z γ ρ b b' * expMse E_T z (linScore ρ X) := by
+  rw [learnedGain_eq, learnedGain_eq]
+  ring
+
+/-- A variant for which nothing was learned gains nothing anywhere. -/
+theorem learnedGain_zero (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ) (γ ρ : J → ℝ)
+    (b : ℝ) : learnedGain E X z γ ρ b 0 = 0 := by
+  rw [learnedGain_eq]
+  ring
+
+end Learned
 
 end
 
