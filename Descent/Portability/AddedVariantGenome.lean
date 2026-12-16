@@ -107,8 +107,8 @@ def untaggedVariance (h : J → ℝ) (w : ∀ j, ι j → ℝ) : ℝ := ∑ j, h
 /-- **The gain of a class of variants over a genome.**  For one typed variant in each of
 `J` unlinked regions, whatever the neighbours and however unequal the tagging,
 `V² / (V + |J| τ) ≤ ∑ⱼ gainⱼ ≤ V` with `V` the untagged variance of the class. -/
-theorem genome_gain_mem_Icc {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h : J → ℝ}
-    {u w : ∀ j, ι j → ℝ} (hB : ∀ j, (B j).PosSemidef) (hτ : 0 < τ) (hh : ∀ j, 0 ≤ h j)
+theorem genome_gain_mem_Icc (B : ∀ j, Matrix (ι j) (ι j) ℝ) {τ : ℝ} {h : J → ℝ}
+    (u w : ∀ j, ι j → ℝ) (hB : ∀ j, (B j).PosSemidef) (hτ : 0 < τ) (hh : ∀ j, 0 ≤ h j)
     (hw : ∀ j, B j *ᵥ w j = 0) (huw : ∀ j, u j ⬝ᵥ w j = 0) :
     ∑ j, addedVariantGain (B j) τ (h j) (u j) (w j) ∈ Set.Icc
       (untaggedVariance h w ^ 2 / (untaggedVariance h w + Fintype.card J * τ))
@@ -131,12 +131,12 @@ theorem genome_gain_mem_Icc {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h 
 
 /-- **What neighbours can cost.**  The total gain falls short of the untagged variance of the
 class by at most the residual variance per person for every variant in it. -/
-theorem genome_gain_ge_sub {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h : J → ℝ}
-    {u w : ∀ j, ι j → ℝ} (hB : ∀ j, (B j).PosSemidef) (hτ : 0 < τ) (hh : ∀ j, 0 ≤ h j)
+theorem genome_gain_ge_sub (B : ∀ j, Matrix (ι j) (ι j) ℝ) {τ : ℝ} {h : J → ℝ}
+    (u w : ∀ j, ι j → ℝ) (hB : ∀ j, (B j).PosSemidef) (hτ : 0 < τ) (hh : ∀ j, 0 ≤ h j)
     (hw : ∀ j, B j *ᵥ w j = 0) (huw : ∀ j, u j ⬝ᵥ w j = 0) :
     untaggedVariance h w - Fintype.card J * τ
       ≤ ∑ j, addedVariantGain (B j) τ (h j) (u j) (w j) := by
-  refine le_trans ?_ (genome_gain_mem_Icc hB hτ hh hw huw).1
+  refine le_trans ?_ (genome_gain_mem_Icc B u w hB hτ hh hw huw).1
   have hV : 0 ≤ untaggedVariance h w := Finset.sum_nonneg fun j _ ↦
     mul_nonneg (hh j) (Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _)
   have hc : 0 ≤ (Fintype.card J : ℝ) * τ := by positivity

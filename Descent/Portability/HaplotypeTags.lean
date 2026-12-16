@@ -252,15 +252,16 @@ def withVariant (ν : Ω → ℝ) (c : J → Set Ω) (V : Set Ω) (h : J → Boo
 def withoutVariant (ν : Ω → ℝ) (c : J → Set Ω) (V : Set Ω) (h : J → Bool) : ℝ :=
   ∑ ω with haplotype c ω = h, ν ω * (1 - V.indicator (1 : Ω → ℝ) ω)
 
-theorem withVariant_nonneg (hν : ∀ ω, 0 ≤ ν ω) (h : J → Bool) :
-    0 ≤ withVariant ν c V h := by
-  refine Finset.sum_nonneg fun ω _ ↦ mul_nonneg (hν ω) ?_
+theorem indicator_mem_unit (V : Set Ω) (ω : Ω) :
+    V.indicator (1 : Ω → ℝ) ω ∈ Set.Icc (0 : ℝ) 1 := by
   by_cases hV : ω ∈ V <;> simp [hV]
 
+theorem withVariant_nonneg (hν : ∀ ω, 0 ≤ ν ω) (h : J → Bool) : 0 ≤ withVariant ν c V h :=
+  Finset.sum_nonneg fun ω _ ↦ mul_nonneg (hν ω) (indicator_mem_unit V ω).1
+
 theorem withoutVariant_nonneg (hν : ∀ ω, 0 ≤ ν ω) (h : J → Bool) :
-    0 ≤ withoutVariant ν c V h := by
-  refine Finset.sum_nonneg fun ω _ ↦ mul_nonneg (hν ω) ?_
-  by_cases hV : ω ∈ V <;> simp [hV]
+    0 ≤ withoutVariant ν c V h :=
+  Finset.sum_nonneg fun ω _ ↦ mul_nonneg (hν ω) (sub_nonneg.mpr (indicator_mem_unit V ω).2)
 
 variable [Fintype J]
 
