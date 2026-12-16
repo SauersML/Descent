@@ -12,3 +12,4 @@ import Descent.Portability.HaplotypeTags
 #print axioms Descent.Portability.HaplotypeTags.mixed_haplotype_unique
 #print axioms Descent.Portability.HaplotypeTags.exists_single_mixed_haplotype
 #print axioms Descent.Portability.HaplotypeTags.mixed_le_min
+#print axioms Descent.Portability.HaplotypeTags.readRisk_share

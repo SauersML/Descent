@@ -112,24 +112,32 @@ theorem carries_mul_mem {i j : J} (hc : Compatible (c i) (c j)) :
   rcases hc with habs | habs | habs | habs
   · have hprod : carries c i * carries c j = 0 := by
       funext ω
-      by_cases mi : ω ∈ c i <;> by_cases mj : ω ∈ c j <;>
-        first | exact absurd ⟨ω, mi, mj⟩ habs | simp [carries, mi, mj]
+      by_cases mi : ω ∈ c i
+      · have mj : ω ∉ c j := fun mj ↦ habs ⟨ω, mi, mj⟩
+        simp [carries, mi, mj]
+      · simp [carries, mi]
     rw [hprod]
     exact Submodule.zero_mem _
   · have hprod : carries c i * carries c j = carries c i := by
       funext ω
-      by_cases mi : ω ∈ c i <;> by_cases mj : ω ∈ c j <;>
-        first | exact absurd ⟨ω, mi, mj⟩ habs | simp [carries, mi, mj]
+      by_cases mi : ω ∈ c i
+      · have mj : ω ∈ c j := Classical.byContradiction fun mj ↦ habs ⟨ω, mi, mj⟩
+        simp [carries, mi, mj]
+      · simp [carries, mi]
     rwa [hprod]
   · have hprod : carries c i * carries c j = carries c j := by
       funext ω
-      by_cases mi : ω ∈ c i <;> by_cases mj : ω ∈ c j <;>
-        first | exact absurd ⟨ω, mi, mj⟩ habs | simp [carries, mi, mj]
+      by_cases mj : ω ∈ c j
+      · have mi : ω ∈ c i := Classical.byContradiction fun mi ↦ habs ⟨ω, mi, mj⟩
+        simp [carries, mi, mj]
+      · simp [carries, mj]
     rwa [hprod]
   · have hprod : carries c i * carries c j = carries c i + carries c j - 1 := by
       funext ω
-      by_cases mi : ω ∈ c i <;> by_cases mj : ω ∈ c j <;>
-        first | exact absurd ⟨ω, mi, mj⟩ habs | simp [carries, mi, mj]
+      by_cases mi : ω ∈ c i
+      · simp [carries, mi]
+      · have mj : ω ∈ c j := Classical.byContradiction fun mj ↦ habs ⟨ω, mi, mj⟩
+        simp [carries, mi, mj]
     rw [hprod]
     exact Submodule.sub_mem _ (Submodule.add_mem _ hi hj) one_mem_linearReads
 
@@ -270,10 +278,22 @@ theorem readRisk_haplotype (s : (J → Bool) → ℝ) :
   refine Finset.sum_congr rfl fun h _ ↦ ?_
   unfold withVariant withoutVariant
   rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun ω hω ↦ ?_
+  refine Finset.sum_congr (by ext ω; simp only [Finset.mem_filter]) fun ω hω ↦ ?_
   have hh : haplotype c ω = h := (Finset.mem_filter.mp hω).2
   rw [hh]
   by_cases hV : ω ∈ V <;> simp [hV]
+
+/-- Predicting the variant by the share of carriers among chromosomes of the same typed
+haplotype leaves exactly the variance within haplotypes. -/
+theorem readRisk_share (hν : ∀ ω, 0 ≤ ν ω) :
+    readRisk ν V (fun ω ↦ withVariant ν c V (haplotype c ω)
+        / (withVariant ν c V (haplotype c ω) + withoutVariant ν c V (haplotype c ω)))
+      = mixedVariance ν c V := by
+  unfold mixedVariance
+  refine (readRisk_haplotype (ν := ν) (V := V) (c := c) fun h ↦
+    withVariant ν c V h / (withVariant ν c V h + withoutVariant ν c V h)).trans ?_
+  exact Finset.sum_congr rfl fun h _ ↦
+    mixed_attained (withVariant_nonneg hν h) (withoutVariant_nonneg hν h)
 
 /-- **The least error of any score of typed sites.**  No function of the typed haplotype,
 linear or not, predicts the variant better than `∑ₕ aₕ bₕ / (aₕ + bₕ)`, and one attains it. -/
@@ -281,13 +301,12 @@ theorem mixedVariance_isLeast (hν : ∀ ω, 0 ≤ ν ω) :
     IsLeast (Set.range fun s : (J → Bool) → ℝ ↦ readRisk ν V fun ω ↦ s (haplotype c ω))
       (mixedVariance ν c V) := by
   constructor
-  · have hrisk := readRisk_haplotype (ν := ν) (V := V) (c := c) fun h ↦
-      withVariant ν c V h / (withVariant ν c V h + withoutVariant ν c V h)
-    refine ⟨_, hrisk.trans (Finset.sum_congr rfl fun h _ ↦ ?_)⟩
-    exact mixed_attained (withVariant_nonneg hν h) (withoutVariant_nonneg hν h)
+  · exact ⟨fun h ↦ withVariant ν c V h / (withVariant ν c V h + withoutVariant ν c V h),
+      readRisk_share hν⟩
   · rintro _ ⟨s, rfl⟩
     show mixedVariance ν c V ≤ readRisk ν V fun ω ↦ s (haplotype c ω)
-    rw [readRisk_haplotype]
+    rw [readRisk_haplotype s]
+    unfold mixedVariance
     exact Finset.sum_le_sum fun h _ ↦
       mixed_le (withVariant_nonneg hν h) (withoutVariant_nonneg hν h) (s h)
 
