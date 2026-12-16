@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Descent.Foundations.TransportIdentities
+import Mathlib.Data.Real.StarOrdered
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
 assert_below Descent.Decision Descent.Program
@@ -252,6 +253,7 @@ theorem unlearned_mulVec_of_null (hB : B.PosSemidef) (hτ : 0 < τ) {w : ι → 
   calc unlearned B τ *ᵥ w = unlearned B τ *ᵥ ((1 + τ⁻¹ • B) *ᵥ w) := by rw [hfix]
     _ = w := by rw [mulVec_mulVec, hinv, one_mulVec]
 
+omit [DecidableEq ι] in
 theorem withVariant_mulVec_of_null {u w : ι → ℝ} (hw : B *ᵥ w = 0) (huw : u ⬝ᵥ w = 0) :
     withVariant B h u *ᵥ w = 0 := by
   unfold withVariant
@@ -385,6 +387,13 @@ theorem spectral_numbers_le (hB : B.PosSemidef) (hτ : 0 < τ) (u : ι → ℝ) 
   · rw [hα, hR]
     nlinarith [mul_nonneg hinv hquad, mul_nonneg (sq_nonneg τ⁻¹) hsq]
 
+/-- What a read of strength `S x` recovers of `x`: all of it but `x / (1 + S x)`. -/
+theorem mul_saturation_eq {S x : ℝ} (hne : 1 + S * x ≠ 0) :
+    x * Core.saturation (S * x) = x - x / (1 + S * x) := by
+  unfold Core.saturation
+  field_simp
+  ring
+
 /-- The lower end as a statement about real numbers. -/
 theorem gain_lower {S p α β : ℝ} (hS : 0 ≤ S) (hp : 0 ≤ p) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
     p * Core.saturation (S * p)
@@ -395,12 +404,7 @@ theorem gain_lower {S p α β : ℝ} (hS : 0 ≤ S) (hp : 0 ≤ p) (hα : 0 ≤ 
     div_le_div_of_nonneg_left hβ (by linarith) (by nlinarith)
   have hpterm : p / (1 + S * (α + p)) ≤ p / (1 + S * p) :=
     div_le_div_of_nonneg_left hp (by linarith) (by nlinarith)
-  have hsat : p * Core.saturation (S * p) = p - p / (1 + S * p) := by
-    have hne : 1 + S * p ≠ 0 := by linarith
-    unfold Core.saturation
-    field_simp
-    ring
-  rw [hsat, add_div]
+  rw [mul_saturation_eq (by linarith), add_div]
   linarith
 
 /-- The upper end as a statement about real numbers. -/
@@ -474,10 +478,8 @@ theorem addedVariantGain_no_neighbour_effect (hτ : 0 < τ) (hh : 0 ≤ h) {u w 
   have hr : 0 ≤ u ⬝ᵥ u := Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _
   have he₁ : 1 + h / τ * (u ⬝ᵥ u) ≠ 0 := by positivity
   have he₂ : 1 + h / τ * (u ⬝ᵥ u + w ⬝ᵥ w) ≠ 0 := by positivity
-  rw [addedVariantGain_eq PosSemidef.zero hτ hh (zero_mulVec w) huw, hone, one_mulVec]
-  unfold Core.saturation
-  generalize h / τ = S at he₁ he₂ ⊢
-  field_simp
+  rw [addedVariantGain_eq PosSemidef.zero hτ hh (zero_mulVec w) huw, hone, one_mulVec,
+    mul_saturation_eq he₁, mul_saturation_eq he₂]
   ring
 
 /-- **The lower end is approached** when the effect along the tagged direction is free: its
@@ -528,12 +530,9 @@ theorem addedVariantGain_tendsto_free (hτ : 0 < τ) (hh : 0 ≤ h) {u w : ι �
   have hvalue : h * (p - (r * 0 ^ 2 + p) / (1 + h / τ * (r * 0 + p))
       + r * 0 ^ 2 / (1 + h / τ * (r * 0))) = h * (p * Core.saturation (h / τ * p)) := by
     have hd : 1 + h / τ * p ≠ 0 := by positivity
-    unfold Core.saturation
-    generalize h / τ = S at hd ⊢
+    rw [mul_saturation_eq hd]
     simp only [mul_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
       zero_div, add_zero]
-    field_simp
-    ring
   rw [hvalue] at hlimit
   exact hlimit.congr' (hform.mono fun c hc ↦ hc.symm)
 
