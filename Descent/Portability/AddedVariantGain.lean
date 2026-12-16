@@ -177,6 +177,7 @@ neighbours. -/
 def withVariant (B : Matrix ι ι ℝ) (h : ℝ) (z : ι → ℝ) : Matrix ι ι ℝ :=
   B + h • vecMulVec z z
 
+omit [DecidableEq ι] in
 theorem withVariant_posSemidef (hB : B.PosSemidef) (hh : 0 ≤ h) (z : ι → ℝ) :
     (withVariant B h z).PosSemidef := by
   have hz : (vecMulVec z z).PosSemidef := by
@@ -391,7 +392,7 @@ theorem spectral_numbers_le (hB : B.PosSemidef) (hτ : 0 < τ) (u : ι → ℝ) 
 theorem mul_saturation_eq {S x : ℝ} (hne : 1 + S * x ≠ 0) :
     x * Core.saturation (S * x) = x - x / (1 + S * x) := by
   unfold Core.saturation
-  field_simp
+  rw [eq_sub_iff_add_eq, ← mul_div_assoc, ← add_div, div_eq_iff hne]
   ring
 
 /-- The lower end as a statement about real numbers. -/

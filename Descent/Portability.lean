@@ -221,6 +221,8 @@ import Descent.Portability.TransportCoordinates
 import Descent.Portability.ResidualGeneticRepair
 import Descent.Portability.NestedInformationGain
 import Descent.Portability.AddedVariantGain
+import Descent.Portability.AddedVariantIdentity
+import Descent.Portability.RecurrentVariantTags
 import Descent.Portability.AddedVariantGenome
 import Descent.Portability.AddedVariantTransport
 import Descent.Portability.AddedVariantEffect

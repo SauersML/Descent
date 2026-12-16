@@ -79,19 +79,13 @@ theorem addedVariantGain_le_untagged (hB : B.PosSemidef) (hτ : 0 < τ) (hh : 0 
 theorem addedVariantGain_ge_untagged (hB : B.PosSemidef) (hτ : 0 < τ) (hh : 0 ≤ h)
     (hw : B *ᵥ w = 0) (huw : u ⬝ᵥ w = 0) :
     (h * (w ⬝ᵥ w)) ^ 2 / (h * (w ⬝ᵥ w) + τ) ≤ addedVariantGain B τ h u w := by
-  have hp : 0 ≤ w ⬝ᵥ w := Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _
   refine le_of_eq_of_le ?_ (addedVariantGain_mem_Icc hB hτ hh hw huw).1
-  generalize w ⬝ᵥ w = p at hp ⊢
-  have hv : 0 ≤ h * p := mul_nonneg hh hp
-  have hd : h * p + τ ≠ 0 := by positivity
+  generalize w ⬝ᵥ w = p
   have hsat : Core.saturation (h / τ * p) = h * p / (h * p + τ) := by
-    have hd' : 1 + h / τ * p ≠ 0 := by positivity
     have hsplit : 1 + h / τ * p = (h * p + τ) / τ := by
-      field_simp
-      ring
+      rw [add_div, div_self hτ.ne', div_mul_eq_mul_div, add_comm]
     unfold Core.saturation
-    rw [hsplit]
-    field_simp
+    rw [hsplit, div_mul_eq_mul_div, div_div_div_cancel_right₀ hτ.ne']
   rw [hsat]
   ring
 
@@ -107,7 +101,7 @@ variable {J : Type*} [Fintype J] {ι : J → Type*} [∀ j, Fintype (ι j)]
 /-- The variance of a class of added variants that its typed neighbours leave untagged. -/
 def untaggedVariance (h : J → ℝ) (w : ∀ j, ι j → ℝ) : ℝ := ∑ j, h j * (w j ⬝ᵥ w j)
 
-/-- **The gain of a class of variants over a genome.**  For one causal variant in each of
+/-- **The gain of a class of variants over a genome.**  For one typed variant in each of
 `J` unlinked regions, whatever the neighbours and however unequal the tagging,
 `V² / (V + |J| τ) ≤ ∑ⱼ gainⱼ ≤ V` with `V` the untagged variance of the class. -/
 theorem genome_gain_mem_Icc {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h : J → ℝ}
