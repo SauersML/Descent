@@ -313,8 +313,8 @@ theorem integral_sq_sub_linear {a : Ω → ℝ} {y : ι → Ω → ℝ} (ha : Me
 /-- **A floor for every effect law.**  Let effects and noise have any joint law with the
 second moments of `b + a z + ε`.  Then typing the variant improves the posterior-mean score
 by at least the untagged part `p` of the variant, times the effect variance `h`, times the
-share `L(S q)` that a linear read of the data recovers.  Gaussian effects are not needed;
-at the same second moments they are the least favourable law for this floor. -/
+share `L(S q)` that a linear read of the data recovers.  `h` and `B` are second moments of
+the law itself: for effects that are often zero they average over the zeros. -/
 theorem typed_gain_ge_untagged_recovered {m₁ m₂ : MeasurableSpace Ω} (h₁₂ : m₁ ≤ m₂)
     (h₂ : m₂ ≤ m₀) {c : κ → Ω → ℝ} {a : Ω → ℝ} {y : ι → Ω → ℝ}
     (hc : ∀ i, MemLp (c i) 2 μ) (ha : MemLp a 2 μ) (hy : ∀ i, MemLp (y i) 2 μ)
