@@ -151,8 +151,8 @@ RUNNING IT -- NOT ON A LOGIN NODE
         env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
         python3 validation/empirical/differential/cluster/fam_pgs_transport_drift.py \
             --profile full \
-            --output /projects/standard/hsiehph/sauer354/fam_pgs_drift_<stamp>.json \
-        > /projects/standard/hsiehph/sauer354/fam_pgs_drift_<stamp>.out 2>&1
+            --output $PROJECT/fam_pgs_drift_<stamp>.json \
+        > $PROJECT/fam_pgs_drift_<stamp>.out 2>&1
 
   CAPTURE BOTH STREAMS: a nonzero exit here is a MEASUREMENT OUTCOME, not a
   crash. The report is on stdout and the failing check names on stderr, and the

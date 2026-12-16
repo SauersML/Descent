@@ -1,6 +1,6 @@
 {
  "lane": "DemographicHistory + PopulationGeneticsFoundations/LDDecayTheory not covered by validation/differential",
- "method": "direct Wright-Fisher / coalescent simulation, pure stdlib python3.12 on MSI acn112, 16 cores; every null preceded by a positive control",
+ "method": "direct Wright-Fisher / coalescent simulation, pure stdlib python3.12 on a cluster node, 16 cores; every null preceded by a positive control",
  "scripts": ["coal_sim.py"],
  "raw_results": "coal_sim_results.json",
  "logs": "run_logs.txt",

@@ -1,12 +1,13 @@
 """Read the shared archive cache and recover only the exact pinned revision privately."""
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import subprocess
 import sys
 
-cache = Path('/projects/standard/hsiehph/sauer354/.cache/mathlib')
-project = Path('/projects/standard/hsiehph/sauer354/descent-universal-v424-20260907')
+cache = Path(os.path.expandvars('$PROJECT/.cache/mathlib'))
+project = Path(os.path.expandvars('$PROJECT/descent-universal-v424-20260907'))
 needle = b'git=mathlib4@f897ebcf72cd16f89ab4577d0c826cd14afaafc7'
 project.mkdir(exist_ok=True)
 

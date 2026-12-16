@@ -23,6 +23,7 @@ validated H system (dH pickup = theta), which for H = 2pq corresponds to u = the
 in the raw-frequency generator; we verify by reproducing the validated H table's
 diagonal at degree 2 (BAR F1, must match gate_tables.json H to 1e-10 relative).
 """
+import os
 import itertools
 import json
 import numpy as np
@@ -38,7 +39,7 @@ SIDE = 6
 D = SIDE * SIDE
 T_SPLIT = 4 * 3000.0
 MIG_M = 2 * NREF * 3e-4
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 
 
 def mig_matrix():

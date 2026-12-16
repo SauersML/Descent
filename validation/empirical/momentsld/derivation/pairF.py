@@ -9,11 +9,12 @@ Reports T2(i,j) for every deme pair and the Hudson F_ST = 1 - T2_within_mean / T
 plus, for the two-deme island reduction, the M that reproduces each F_ST
 (F_ST = 1/(2M+1)  =>  M_eff = (1/F - 1)/2).
 """
+import os
 import sys
 import numpy as np
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/gnomon/sims/ancestry_calibration")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
+sys.path.insert(0, os.path.expandvars("$PROJECT/gnomon/sims/ancestry_calibration"))
 import argcore as ac
 import msprime  # noqa: F401  (gen_real_pt needs it)
 
@@ -147,8 +148,8 @@ for d in range(1, 11):
 print("\n  grid2d corner-to-corner F_ST = %.5f  (generator comment targets 0.20-0.25)"
       % Fg[0, nd - 1])
 print("  grid2d nearest-neighbour F_ST = %.5f" % Fg[0, 1])
-np.save("/projects/standard/hsiehph/sauer354/theory-out/pairF_serial1d.npy", Fs)
-np.save("/projects/standard/hsiehph/sauer354/theory-out/pairF_grid2d.npy", Fg)
-np.save("/projects/standard/hsiehph/sauer354/theory-out/pairT2_serial1d.npy", T2s)
-np.save("/projects/standard/hsiehph/sauer354/theory-out/pairT2_grid2d.npy", T2g)
+np.save(os.path.expandvars("$PROJECT/theory-out/pairF_serial1d.npy"), Fs)
+np.save(os.path.expandvars("$PROJECT/theory-out/pairF_grid2d.npy"), Fg)
+np.save(os.path.expandvars("$PROJECT/theory-out/pairT2_serial1d.npy"), T2s)
+np.save(os.path.expandvars("$PROJECT/theory-out/pairT2_grid2d.npy"), T2g)
 print("\nsaved pairF_*.npy / pairT2_*.npy to theory-out/")

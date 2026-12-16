@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run on MSI. Reuse the pinned warm cache read-only; write only to shared storage.
 set -euo pipefail
-proof_root=/projects/standard/hsiehph/sauer354/descent-three-questions
+: "${PROJECT:?set it to the project folder on the cluster}"
+proof_root=$PROJECT/descent-three-questions
 proof_cache=/tmp/descent-proof-20260910
 proof_mathlib="$proof_cache/mathlib4-f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 proof_paths="$proof_root:$proof_cache/project:$proof_mathlib/.lake/build/lib/lean"

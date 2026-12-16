@@ -11,6 +11,7 @@ Grading: per phenotype, residuals pooled at SEED level (each seed contributes it
 mean over target demes), bars P1/P2 = |seed mean| <= 3 * seed-sem.  Verdict written
 to gate_verdict.json; this file must not be edited after the pin commit.
 """
+import os
 import json
 import glob
 import math
@@ -19,10 +20,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/descent/validation/empirical/gate")
+sys.path.insert(0, os.path.expandvars("$PROJECT/descent/validation/empirical/gate"))
 import gate_predictor_v32 as GP
 
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 SEED_GLOB = f"{TO}/gate3_l3/grid2d_{{pheno}}_realpt_g3s*.parquet"
 
 

@@ -29,6 +29,7 @@ Everything that decides pass/fail is exact rational arithmetic on Fractions.
 The finite-sample part is separately and explicitly floating point, because it
 is a statement about sampling, not about the algebra.
 """
+import os
 import json
 import math
 import random
@@ -344,7 +345,7 @@ def main():
             for a in range(1, 20)],
     }
 
-    out = "/projects/standard/hsiehph/sauer354/ld_coverage_boundary_results.json"
+    out = os.path.expandvars("$PROJECT/ld_coverage_boundary_results.json")
     with open(out, "w") as fh:
         json.dump(res, fh, indent=1)
 

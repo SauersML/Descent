@@ -9,6 +9,7 @@ does not announce itself.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent    # .../validation/empirical/symbolic
@@ -34,7 +35,7 @@ EXTRACT = EMPIRICAL / "extract"
 #
 # For a frozen snapshot, copy one deliberately with the revision in the
 # filename.  Do not commit these.
-SHARED_ARTIFACTS = Path("/projects/standard/hsiehph/sauer354/gnomon-artifacts/symbolic")
+SHARED_ARTIFACTS = Path(os.path.expandvars("$PROJECT/gnomon-artifacts/symbolic"))
 
 
 def _resolve_artifacts() -> Path:

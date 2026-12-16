@@ -1,5 +1,5 @@
 {
- "run": "2026-08-03, UMN MSI acn112, /usr/bin/python3.12 stdlib only",
+ "run": "2026-08-03, cluster node, /usr/bin/python3.12 stdlib only",
  "scripts": {
   "ldsc_sim.py": "individual-level bivariate GWAS simulation; batch 1 configs",
   "batch2.py": "batch 2: M=3000, sharp overlap arms and M/N=10",

@@ -39,7 +39,7 @@ if not hasattr(np, "trapezoid"):  # numpy < 1.22 (MSI module env)
 import pandas as pd
 from statistics import NormalDist
 
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 PRED = json.load(open(f"{TO}/stress_predict.json"))
 ASC = json.load(open(f"{TO}/stress_asc2.json")) if os.path.exists(f"{TO}/stress_asc2.json") else None
 PHENOS = ["phenoC", "phenoA"]

@@ -13,10 +13,11 @@
 # Idempotent. Fetches whatever exists, reports what does not, exits non-zero
 # only if NOTHING came back (which almost always means the run never wrote).
 set -uo pipefail
+: "${PROJECT:?set it to the project folder on the cluster}"
 
-MSI=/Users/user/msi-node/msi
-REMOTE_WT=/projects/standard/hsiehph/sauer354/ranges_wt/validation/invariants
-REMOTE_HOME=/projects/standard/hsiehph/sauer354
+MSI="${MSI:-$HOME/msi-node/msi}"
+REMOTE_WT=$PROJECT/ranges_wt/validation/invariants
+REMOTE_HOME=$PROJECT
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST="$HERE/runs"
 mkdir -p "$DEST"

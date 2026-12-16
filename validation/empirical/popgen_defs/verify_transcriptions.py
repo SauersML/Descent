@@ -1,6 +1,6 @@
 """Check every hand transcription in check_defs.py against the actual Lean.
 
-    /projects/standard/hsiehph/sauer354/popgen_venv/bin/python verify_transcriptions.py
+    $PROJECT/popgen_venv/bin/python verify_transcriptions.py
 
 WHY THIS EXISTS.  check_defs.py compares simulation against Lean definitions
 that were transcribed INTO PYTHON BY HAND, with the Lean source quoted in each

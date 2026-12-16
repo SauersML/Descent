@@ -5,7 +5,7 @@
 
   "run": {
     "date": "2026-08-03",
-    "host": "MSI acn112",
+    "host": "cluster node",
     "python": "/usr/bin/python3.12, stdlib only",
     "script": "migmean.py",
     "raw": ["exact_sweep.json", "sim_sweep.json"]

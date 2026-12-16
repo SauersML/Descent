@@ -6,10 +6,11 @@
 #   3. wait for all sidecars, then run the pinned grader exactly once
 # All outputs under theory-out/gate3_l3/ and theory-out/gate_{tables,verdict}.json.
 set -u
-TO=/projects/standard/hsiehph/sauer354/theory-out
-GATE=/projects/standard/hsiehph/sauer354/descent/validation/empirical/gate
-PY=/projects/standard/hsiehph/sauer354/simcov-venv/bin/python
-SIMS=/projects/standard/hsiehph/sauer354/gnomon/sims/ancestry_calibration
+: "${PROJECT:?set it to the project folder on the cluster}"
+TO=$PROJECT/theory-out
+GATE=$PROJECT/descent/validation/empirical/gate
+PY=$PROJECT/simcov-venv/bin/python
+SIMS=$PROJECT/gnomon/sims/ancestry_calibration
 
 $PY "$GATE/gate_tables.py" > "$TO/gate_tables.log" 2>&1 || exit 1
 mkdir -p "$TO/gate3_l3"

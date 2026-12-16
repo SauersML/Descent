@@ -24,6 +24,7 @@ rho := 4Nc (a block carrying units of both loci splits at rho/2), M := 4Nm with 
 per-generation backward migration probability (a block migrates at M/2), two blocks in
 one deme coalesce at rate 1.
 """
+import os
 import sys
 import time
 
@@ -32,7 +33,7 @@ import sympy as sp
 from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 T0 = time.time()

@@ -35,6 +35,7 @@ that interval (i.e. within 15% of the nearer endpoint, or inside it).  Both endp
 are printed so anyone can re-score under a stricter reading.
 """
 
+import os
 import sys
 import time
 
@@ -44,7 +45,7 @@ from scipy.sparse.linalg import bicgstab, LinearOperator
 from scipy.special import kn
 from scipy.optimize import curve_fit
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 T0 = time.time()

@@ -1,7 +1,7 @@
 {
   "run": {
     "date": "2026-08-03",
-    "host": "MSI acn112",
+    "host": "cluster node",
     "python": "/usr/bin/python3.12 (3.12.13), stdlib only",
     "scripts": ["drift_sim.py", "sweep.py"],
     "raw": ["ctrl_sym.json", "ctrl_anc.json", "tag_anc.json", "tag_sym.json",

@@ -22,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SLIM = os.environ.get("SLIM", "/scratch.global/sauer354/slim/build/slim")
+SLIM = os.environ.get("SLIM", os.path.expandvars("$SCRATCH/slim/build/slim"))
 MODEL = os.environ.get("MODEL", "stabilizing.slim")
 
 

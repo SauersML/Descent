@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the GitHub Actions gate list, in order, on a machine that can build.
 #
-#   /Users/user/msi-node/msi 'PARTITION=sioux bash /projects/standard/hsiehph/sauer354/descent/scripts/ci-mirror.sh'
+#   msi 'DESCENT_ROOT=<folder> PARTITION=<p> bash <folder>/descent/scripts/ci-mirror.sh'
 #
 # WHY THIS EXISTS. `prover.yml` is fifteen gates and only one of them is the
 # Lean build. The other fourteen are Python, they are ordered -- calibrations
@@ -22,7 +22,7 @@
 # push.
 set -uo pipefail
 
-ROOT=${DESCENT_ROOT:-/projects/standard/hsiehph/sauer354}
+ROOT=${DESCENT_ROOT:?set it to the cluster folder that holds .elan and descent}
 REPO=${DESCENT_REPO:-$ROOT/descent}
 PY=${DESCENT_PY:-/usr/bin/python3.12}
 
@@ -41,7 +41,7 @@ export ELAN_HOME=$ROOT/.elan
 #
 # 16-way at 120g leaves real headroom and is the neighbourly choice on a node
 # shared with other users: taking 300 GB to run 32-way would fit, and would be
-# most of the free memory on acn112. Raise CPUS only together with MEM.
+# most of the free memory on it. Raise CPUS only together with MEM.
 CPUS=${CPUS:-16}
 MEM=${MEM:-120g}
 TIMELIMIT=${TIMELIMIT:-1:00:00}

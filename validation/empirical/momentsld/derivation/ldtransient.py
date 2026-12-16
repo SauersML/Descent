@@ -31,6 +31,7 @@ rD = 1, and as T -> oo rD -> the equilibrium value.  The transient therefore bra
 LD slot from BOTH ends, and the width of that bracket is set by the slowest relaxation
 mode of Q -- which this file reports as the spectral gap.
 """
+import os
 import sys
 import time
 
@@ -40,8 +41,8 @@ from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 from scipy.linalg import expm
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354")
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT"))
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 rho = sp.Symbol("rho", positive=True)

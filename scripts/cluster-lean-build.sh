@@ -3,7 +3,7 @@
 #
 # Run this from the relay, never on this laptop:
 #
-#   /Users/user/msi-node/msi 'bash /projects/standard/hsiehph/sauer354/descent/scripts/cluster-lean-build.sh Descent.ProjectionShiftBounds Descent.MetricSpecificPortability'
+#   msi 'DESCENT_ROOT=<folder> bash <folder>/descent/scripts/cluster-lean-build.sh Descent.ProjectionShiftBounds Descent.MetricSpecificPortability'
 #
 # with no arguments it builds the whole Descent target.
 #
@@ -279,7 +279,7 @@
 
 set -uo pipefail
 
-ROOT=${DESCENT_ROOT:-/projects/standard/hsiehph/sauer354}
+ROOT=${DESCENT_ROOT:?set it to the cluster folder that holds .elan and descent}
 # The cluster's default python3 is 3.6.8 and predates `from __future__ import
 # annotations`, so a guard written against a modern Python dies with a
 # SyntaxError and reports a NONZERO exit. A guard that never ran is then
@@ -307,7 +307,7 @@ if [ ${#TARGETS[@]} -eq 0 ]; then TARGETS=(Descent); fi
 export PATH=$ROOT/.elan/bin:$PATH
 export ELAN_HOME=$ROOT/.elan
 
-# COMPUTE-NODE GUARANTEE. The bare relay lands on a login node (ahl03), so a
+# COMPUTE-NODE GUARANTEE. The bare relay lands on a login node, so a
 # `lake build` invoked through it runs there. On 2026-08-02 that put 160 lean
 # processes on shared interactive infrastructure at load average 31, each
 # getting about one percent of a core, while recompiling Mathlib. Nobody chose
@@ -326,7 +326,7 @@ export ELAN_HOME=$ROOT/.elan
 # --output must be on shared storage under /projects. /tmp is node-local, so a
 # log written there is invisible to the next call -- and the relay does not land
 # on the same node twice, which makes that a silent cause of an empty log. On
-# acn112/116 /tmp is also RAM-backed tmpfs shared with other users.
+# some nodes /tmp is also RAM-backed tmpfs shared with other users.
 #
 # WIDTH IS A PARAMETER AND IT HAS TO BE, because the two builds this script
 # serves are not the same size. A few named modules against a warm tree wants

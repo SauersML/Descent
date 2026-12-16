@@ -4,8 +4,9 @@
 #   scripts/msi-sync.sh build      sync, then `lake build Descent` on the node
 # Only source is shipped; .lake/ on the node is the warm cache and is preserved.
 set -euo pipefail
+: "${PROJECT:?set it to the project folder on the cluster}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REMOTE="/projects/standard/hsiehph/sauer354/descent"
+REMOTE="$PROJECT/descent"
 MSI="${MSI:-$HOME/msi-node/msi}"
 TAR="$(mktemp -t descent-src).tar.gz"
 cd "$ROOT"

@@ -16,6 +16,7 @@ the time-unit convention.
 grid2d (gnomon gen_real_pt.py::dem_grid2d): 6x6 = 36 demes, N = 3000, ANC 10000,
 simultaneous split at 4*N = 12000 generations, rook migration m = 3e-4.
 """
+import os
 import json
 import hashlib
 import numpy as np
@@ -30,7 +31,7 @@ D = SIDE * SIDE
 T_SPLIT_GEN = 4 * 3000.0
 MIG_M = 2 * NREF * 3e-4
 
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 
 
 def h_pairs():

@@ -9,7 +9,7 @@
    "?? fam_pgs_drift_20260803T192708Z.out"
   ],
   "runAt": "2026-08-03T19:28:42Z",
-  "host": "acn91",
+  "host": "cluster node",
   "python": "3.12.13",
   "numpy": "2.5.1",
   "msprime": "1.4.2",
@@ -24,7 +24,7 @@
    "--profile",
    "full",
    "--output",
-   "/projects/standard/hsiehph/sauer354/gnomon-im-20260803/fam_pgs_drift_20260803T192708Z.json"
+   "$PROJECT/gnomon-im-20260803/fam_pgs_drift_20260803T192708Z.json"
   ],
   "config": {
    "NE": 500,

@@ -68,7 +68,7 @@ CONTROLS PINNED BY THEORY
         analytic ceiling, up to Monte Carlo error. This checks the derivation
         against the simulator rather than asserting it.
 
-Run: /projects/standard/hsiehph/sauer354/popgenv/bin/python q1_ceiling.py
+Run: $PROJECT/popgenv/bin/python q1_ceiling.py
 or with the anaconda module; numpy only.
 """
 

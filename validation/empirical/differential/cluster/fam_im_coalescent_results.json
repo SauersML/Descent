@@ -9,7 +9,7 @@
    "?? fam_im_20260803T191730Z.out"
   ],
   "runAt": "2026-08-03T19:19:10Z",
-  "host": "acn74",
+  "host": "cluster node",
   "python": "3.12.13",
   "numpy": "2.5.1",
   "msprime": "1.4.2",
@@ -24,7 +24,7 @@
    "--profile",
    "full",
    "--output",
-   "/projects/standard/hsiehph/sauer354/gnomon-im-20260803/fam_im_coalescent_20260803T191730Z.json"
+   "$PROJECT/gnomon-im-20260803/fam_im_coalescent_20260803T191730Z.json"
   ],
   "config": {
    "M_GRID": [

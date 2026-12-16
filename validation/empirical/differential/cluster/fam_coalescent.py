@@ -2,7 +2,7 @@
 """Family simulators: SPLIT F_ST and ISLAND-MIGRATION F_ST.
 
 Run with the popgen venv:
-    /projects/standard/hsiehph/sauer354/popgenv/bin/python fam_coalescent.py
+    $PROJECT/popgenv/bin/python fam_coalescent.py
 
 WHY BY FAMILY
     One simulator per model family covers many statements, because the shared

@@ -1,6 +1,6 @@
 """Tabulate check_defs.py output: Lean definition vs simulated ground truth.
 
-    /projects/standard/hsiehph/sauer354/popgen_venv/bin/python report.py defs.json
+    $PROJECT/popgen_venv/bin/python report.py defs.json
 
 That interpreter is the only working one on this cluster; check_defs.py's header
 records why the three obvious alternatives are not.

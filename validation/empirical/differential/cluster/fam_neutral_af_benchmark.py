@@ -142,8 +142,8 @@ RUNNING IT -- NOT ON A LOGIN NODE
         env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
         python3 validation/empirical/differential/cluster/fam_neutral_af_benchmark.py \
             --profile full \
-            --output /projects/standard/hsiehph/sauer354/fam_neutral_af_<stamp>.json \
-        > /projects/standard/hsiehph/sauer354/fam_neutral_af_<stamp>.out 2>&1
+            --output $PROJECT/fam_neutral_af_<stamp>.json \
+        > $PROJECT/fam_neutral_af_<stamp>.out 2>&1
 
   CAPTURE BOTH STREAMS: a nonzero exit is a MEASUREMENT OUTCOME, not a crash.
 """

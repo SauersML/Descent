@@ -9,7 +9,7 @@
    "?? fam_neutral_af_20260803T194206Z.out"
   ],
   "runAt": "2026-08-03T19:43:48Z",
-  "host": "acn157",
+  "host": "cluster node",
   "python": "3.12.13",
   "numpy": "2.5.1",
   "msprime": "1.4.2",
@@ -23,7 +23,7 @@
    "--profile",
    "full",
    "--output",
-   "/projects/standard/hsiehph/sauer354/gnomon-im-20260803/fam_neutral_af_20260803T194206Z.json"
+   "$PROJECT/gnomon-im-20260803/fam_neutral_af_20260803T194206Z.json"
   ],
   "config": {
    "NE": 500,

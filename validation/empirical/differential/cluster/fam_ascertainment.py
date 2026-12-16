@@ -2,7 +2,7 @@
 """Family simulator: ASCERTAINMENT (GWAS discovery thresholds, vectorized).
 
 Run with the popgen venv:
-    /projects/standard/hsiehph/sauer354/popgenv/bin/python fam_ascertainment.py
+    $PROJECT/popgenv/bin/python fam_ascertainment.py
 
 WHY THIS FAMILY MATTERS MORE THAN ITS SIZE
     Several published claims this corpus examines get their force from an

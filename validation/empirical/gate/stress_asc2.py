@@ -13,6 +13,7 @@ Outputs per case: m1[j] = E[p_j q_j | asc]  (per-locus within-deme dosage
 variance / 2 per unit beta^2), pp[i_j] = E[p_i p_j | asc]  (for the between-deme
 dosage-mean variance in the pooled-standardization denominator), P_asc.
 """
+import os
 import itertools
 import json
 
@@ -20,7 +21,7 @@ import numpy as np
 from scipy.linalg import expm
 from scipy.special import betainc, beta as beta_fn
 
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 spec = json.load(open(f"{TO}/stress_spec.json"))
 THETA = spec["THETA"]
 U = THETA / 2.0

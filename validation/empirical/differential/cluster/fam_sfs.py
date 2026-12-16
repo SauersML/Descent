@@ -2,7 +2,7 @@
 """Family simulator: SITE FREQUENCY SPECTRUM (coalescent, msprime).
 
 Run with the popgen venv:
-    /projects/standard/hsiehph/sauer354/popgenv/bin/python fam_sfs.py
+    $PROJECT/popgenv/bin/python fam_sfs.py
 
 WHY THIS FILE EXISTS
     families.py records site_frequency_spectrum as an EMPTY family: the

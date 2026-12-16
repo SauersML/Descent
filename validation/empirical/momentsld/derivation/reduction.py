@@ -10,14 +10,15 @@ TEST 2 (two-deme reduction): does the EXACT two-deme island form, evaluated at t
 Nothing here is fitted: M_eff is pinned by the ONE-LOCUS F_ST, which both sides
 compute exactly and independently.
 """
+import os
 import sys, glob, re
 import sympy as sp
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 rho, M = sp.symbols("rho M", positive=True)
 
 F2 = {}
-for line in open("/projects/standard/hsiehph/sauer354/theory-out/ld2deme_forms.txt"):
+for line in open(os.path.expandvars("$PROJECT/theory-out/ld2deme_forms.txt")):
     if " = " in line and "_pretty" not in line:
         k, v = line.split(" = ", 1)
         F2[k.strip()] = sp.sympify(v.strip())
@@ -46,7 +47,7 @@ def chain_t2(n, Mv):
 
 
 def load_chain(n, tag):
-    p = "/projects/standard/hsiehph/sauer354/theory-out/ldchain%d_M%s_forms.txt" % (n, tag)
+    p = os.path.expandvars("$PROJECT/theory-out/ldchain%d_M%s_forms.txt") % (n, tag)
     NN = {}
     for line in open(p):
         m = re.match(r"^N_(\d+)_(\d+) = (.*)$", line.strip())

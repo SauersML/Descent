@@ -4,7 +4,7 @@
 #SBATCH --time=00:40:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
-#SBATCH --output=/projects/standard/hsiehph/sauer354/inv_stability/spec_%a.out
+#SBATCH --output=inv_stability/spec_%a.out
 #SBATCH --open-mode=truncate
 #
 # Seed-stability sweep as a JOB ARRAY: one task per simulation spec.
@@ -15,7 +15,8 @@
 # JSON only at the end, so a node failure at spec 30 loses everything. Here a
 # dead node loses ONE spec, and the other 38 results are already on disk.
 #
-# --output is on /projects/standard shared storage on purpose. Node-local /tmp
+# --output is on shared storage on purpose, below the folder of submission (or
+# give sbatch --output=$PROJECT/inv_stability/spec_%a.out). Node-local /tmp
 # is invisible to the next relay call, which is a third way to get an empty log
 # that looks like a clean run -- alongside a job killed before it writes, and a
 # stale log left by a previous run.
@@ -29,7 +30,7 @@
 #
 #   cd <clone>/validation/invariants
 #   python3 extract_defs.py                       # <-- required
-#   mkdir -p /projects/standard/hsiehph/sauer354/inv_stability
+#   mkdir -p inv_stability
 #   sbatch --partition=agsmall cluster/stability_array.sbatch
 #
 # Do not merge origin/main into the clone while the array is in flight: that
@@ -46,7 +47,7 @@ module load python3/3.10.9_anaconda2023.03_libmamba
 
 cd "$SLURM_SUBMIT_DIR" || exit 1
 
-OUTDIR=/projects/standard/hsiehph/sauer354/inv_stability
+OUTDIR=${PROJECT:?set it to the project folder on the cluster}/inv_stability
 mkdir -p "$OUTDIR"
 
 echo "spec index      : ${SLURM_ARRAY_TASK_ID}"

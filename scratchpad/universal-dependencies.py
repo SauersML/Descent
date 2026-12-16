@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 import re
 
-root = Path('/projects/standard/hsiehph/sauer354/descent-universal-20260907')
+root = Path(os.path.expandvars('$PROJECT/descent-universal-20260907'))
 seen = set()
 ordered = []
 

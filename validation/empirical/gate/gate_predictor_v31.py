@@ -42,6 +42,7 @@ discretization (too much self weight); POSITIVE indicts the tagged-channel panel
 representation; AUC-only failure indicts the variance law, already the named next
 object.
 """
+import os
 import json
 import math
 import bisect
@@ -54,7 +55,7 @@ N_OTHER = 250
 NREF = 10000.0
 C0 = 1e-8
 WINDOW_BP = 250000.0
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 
 
 def load_all():

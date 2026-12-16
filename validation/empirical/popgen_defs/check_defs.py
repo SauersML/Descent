@@ -12,11 +12,11 @@ Wright-Fisher forward simulation for the two-locus LD quantities.
 
 HOW TO RUN IT.  There is exactly one interpreter on this cluster that works:
 
-    /projects/standard/hsiehph/sauer354/popgen_venv/bin/python check_defs.py all out.json
-    /projects/standard/hsiehph/sauer354/popgen_venv/bin/python report.py out.json
+    $PROJECT/popgen_venv/bin/python check_defs.py all out.json
+    $PROJECT/popgen_venv/bin/python report.py out.json
 
 Built with `/usr/bin/python3.12 -m venv`, then `pip install numpy msprime`
-(numpy 2.5.1, msprime 1.4.2).  It lives on /projects/standard, not in a
+(numpy 2.5.1, msprime 1.4.2).  It lives on shared storage, not in a
 RAM-backed directory, so it survives.  The three obvious alternatives are all
 dead ends, and this note exists so the next person does not rediscover them:
 

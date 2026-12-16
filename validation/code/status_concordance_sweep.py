@@ -21,8 +21,9 @@ The exit condition is zero and stays zero: a new head claiming validation
 without a traceable record turns this sweep red.
 """
 import json, re, glob, sys
+from pathlib import Path
 
-ROOT = "/Users/user/descent"
+ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     rows = json.load(open(f"{ROOT}/validation/empirical/simcov/ledger.json"))

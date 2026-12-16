@@ -22,6 +22,7 @@ Conventions as everywhere else: deme diploid size N, time in units of 2N generat
 rho = 4Nc (joint block splits at rho/2), M = 4Nm per EDGE (a block hops to EACH
 neighbour at M/2), same-deme coalescence rate 1.
 """
+import os
 import sys
 import time
 
@@ -31,7 +32,7 @@ from scipy.sparse.linalg import spsolve
 from scipy.special import kn
 from scipy.optimize import curve_fit
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 T0 = time.time()

@@ -12,6 +12,7 @@ spec with no result, and it has to be visible as that.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import pathlib
@@ -19,7 +20,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_DIR = pathlib.Path(
-    "/projects/standard/hsiehph/sauer354/inv_stability")
+    os.path.expandvars("$PROJECT/inv_stability"))
 
 
 def main():

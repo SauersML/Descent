@@ -24,7 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "inputs.tar.gz"
 SNAPSHOT = (
-    "/projects/standard/hsiehph/sauer354/.snapshot/"
+    "$PROJECT/.snapshot/"
     "snapshot_2026-08-16_00_00_00_UTC/gnomon/sims/"
     "results_hpc/ancestry_calibration/data"
 )

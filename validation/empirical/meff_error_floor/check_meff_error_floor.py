@@ -27,6 +27,7 @@ WHAT THIS SCRIPT DOES
 All comparisons that decide anything are exact rational arithmetic. No
 floating point tolerances anywhere in the pass/fail logic.
 """
+import os
 import json
 import math
 import random
@@ -369,7 +370,7 @@ def main():
         legal.append(rec)
     results["trace_legal_witness"] = legal
 
-    out = "/projects/standard/hsiehph/sauer354/meff_error_floor_results.json"
+    out = os.path.expandvars("$PROJECT/meff_error_floor_results.json")
     with open(out, "w") as fh:
         json.dump(results, fh, indent=1)
 

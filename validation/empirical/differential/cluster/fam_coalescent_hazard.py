@@ -211,8 +211,8 @@ RUNNING IT -- NOT ON A LOGIN NODE
         env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
         python3 validation/empirical/differential/cluster/fam_coalescent_hazard.py \
             --profile full \
-            --output /projects/standard/hsiehph/sauer354/fam_coalescent_hazard_<stamp>.json \
-        > /projects/standard/hsiehph/sauer354/fam_coalescent_hazard_<stamp>.out 2>&1
+            --output $PROJECT/fam_coalescent_hazard_<stamp>.json \
+        > $PROJECT/fam_coalescent_hazard_<stamp>.out 2>&1
 
   CAPTURE BOTH STREAMS. A nonzero exit is a MEASUREMENT OUTCOME, not a crash:
   the report goes to stdout and the failing check names go to stderr. A probe

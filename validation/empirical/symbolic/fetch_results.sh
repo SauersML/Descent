@@ -21,11 +21,12 @@
 # this whole tier keeps finding in other people's code and its own.
 
 set -u
+: "${PROJECT:?set it to the project folder on the cluster}"
 
-REMOTE_ART="/projects/standard/hsiehph/sauer354/gnomon-artifacts/symbolic"
+REMOTE_ART="$PROJECT/gnomon-artifacts/symbolic"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOCAL_ART="$HERE/fetched"
-RELAY="/Users/user/msi-node/msi"
+RELAY="${MSI:-$HOME/msi-node/msi}"
 
 FILES="decls.json results_check1.json results_check1b.json results_check2.json \
 results_check3.json results_check4.json results_check5.json results_check6.json \
@@ -36,7 +37,7 @@ c7.log c8.log ledger.log recon.log"
 mkdir -p "$LOCAL_ART"
 
 echo "=== cluster revision and artifact provenance ==="
-$RELAY "cd /projects/standard/hsiehph/sauer354/gnomon && git rev-parse --short HEAD && cd validation/symbolic && module load python3/3.10.9_anaconda2023.03_libmamba >/dev/null 2>&1 && python3 provenance.py"
+$RELAY "cd $PROJECT/gnomon && git rev-parse --short HEAD && cd validation/symbolic && module load python3/3.10.9_anaconda2023.03_libmamba >/dev/null 2>&1 && python3 provenance.py"
 
 echo
 echo "=== fetching into $LOCAL_ART ==="

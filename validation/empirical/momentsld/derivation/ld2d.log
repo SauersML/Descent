@@ -25,7 +25,7 @@ neighbour at M/2), same-deme coalescence rate 1.
 
 ==============================================================================
 [ 208.6s] 3x3 lattice (9 demes, 9639 two-locus states), rho=1 solved
-/projects/standard/hsiehph/sauer354/theory-out/ld2d.py:150: OptimizeWarning: Covariance of the parameters could not be estimated
+$PROJECT/theory-out/ld2d.py:150: OptimizeWarning: Covariance of the parameters could not be estimated
   popt, _ = curve_fit(lambda d, A, L: A * kn(0, np.asarray(d) / L),
   rho=1      centre deme, rD by Manhattan distance
       d    exact rD   geometric   geo err |   Bessel K0    K0 err

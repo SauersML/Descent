@@ -25,6 +25,7 @@ BARS pre-filed: P1 seed-level mean transport-ratio residual within 3 seed-sems
 indicts the amplitude normalization (the reg0 reference) or the effect-size prior;
 positive indicts the winner density's tail mass; AUC-only indicts the variance law.
 """
+import os
 import json, math, bisect
 import numpy as np
 from statistics import NormalDist
@@ -35,7 +36,7 @@ N_TRAIN = 5000
 N_OTHER = 250
 NREF = 1e4
 C0 = 1e-8
-TO = "/projects/standard/hsiehph/sauer354/theory-out"
+TO = os.path.expandvars("$PROJECT/theory-out")
 
 
 def load_all():

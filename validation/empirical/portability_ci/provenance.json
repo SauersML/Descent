@@ -1,5 +1,5 @@
 {
-  "snapshot": "/projects/standard/hsiehph/sauer354/.snapshot/snapshot_2026-08-16_00_00_00_UTC/gnomon/sims/results_hpc/ancestry_calibration/data",
+  "snapshot": "$PROJECT/.snapshot/snapshot_2026-08-16_00_00_00_UTC/gnomon/sims/results_hpc/ancestry_calibration/data",
   "archive_sha256": "1acf86a1837e23b212a77e3b50c75a36ada54d8a3420c41312fd54332fff93b7",
   "source_files": [
     {

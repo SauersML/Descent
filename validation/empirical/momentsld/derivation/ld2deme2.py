@@ -7,6 +7,7 @@ CONVENTIONS: deme diploid size N, 2 demes, time in units of 2N generations,
 rho := 4Nc (block carrying both loci splits at rho/2), M := 4Nm (block migrates at
 M/2), two blocks in the same deme coalesce at rate 1.
 """
+import os
 import sys
 import time
 
@@ -14,7 +15,7 @@ import sympy as sp
 from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 T0 = time.time()
@@ -221,7 +222,7 @@ for (rv, mv) in [(1, 1), (1, 10), (10, 1), (0.1, 1), (100, 100)]:
 
 print("\nGATE: PASS", flush=True)
 
-with open("/projects/standard/hsiehph/sauer354/theory-out/ld2deme_forms.txt", "w") as f:
+with open(os.path.expandvars("$PROJECT/theory-out/ld2deme_forms.txt"), "w") as f:
     for k, v in [("N00", N00), ("N01", N01), ("D00", D00), ("D01", D01),
                  ("sd2_within", sd2_within), ("sd2_cross", sd2_cross), ("rD", corrD)]:
         f.write("%s = %s\n" % (k, sp.srepr(sp.cancel(v))))

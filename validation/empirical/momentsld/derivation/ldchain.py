@@ -12,6 +12,7 @@ Reports, for every ordered pair (i,j):
     rD_ij = N_ij / sqrt(N_ii N_jj)     (the cross-deme LD correlation)
 as EXACT rational functions of (rho, M).
 """
+import os
 import sys
 import time
 import itertools
@@ -20,7 +21,7 @@ import sympy as sp
 from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 
-sys.path.insert(0, "/projects/standard/hsiehph/sauer354/theory-out")
+sys.path.insert(0, os.path.expandvars("$PROJECT/theory-out"))
 import argcore as ac
 
 n = int(sys.argv[1])
@@ -189,7 +190,7 @@ def N_ab(a, bb):
 NN = {(i, j): N_ab(i, j) for i in range(n) for j in range(i, n)}
 tick("LD moments assembled")
 
-out = open("/projects/standard/hsiehph/sauer354/theory-out/ldchain%d%s_forms.txt" % (n, TAG), "w")
+out = open(os.path.expandvars("$PROJECT/theory-out/ldchain%d%s_forms.txt") % (n, TAG), "w")
 print("\n" + "=" * 78, flush=True)
 print("EXACT rD_ij = E[D_i D_j]/sqrt(E[D_i^2] E[D_j^2]) for the %d-deme chain" % n, flush=True)
 print("numerical evaluation at representative (rho, M):", flush=True)

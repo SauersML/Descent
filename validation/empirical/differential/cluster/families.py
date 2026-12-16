@@ -77,7 +77,7 @@ SLICE_FILES = [
 # today, and a spec that omits them produces simulators whose authors read the
 # symptom as something else entirely.
 #
-#   O1  OUTPUT GOES UNDER /projects/standard/hsiehph/sauer354/, NEVER /tmp.
+#   O1  OUTPUT GOES UNDER $PROJECT/, NEVER /tmp.
 #       /tmp is node-local. The relay does not land on the same node twice --
 #       three consecutive calls asking `hostname` and checking one path gave
 #       PRESENT once and ABSENT twice, same path, same second. A log in /tmp is
@@ -1389,7 +1389,7 @@ FAMILIES = [
         "model": "stationary Gaussian latent target panels with genomic order erased; "
                  "finite Fejer and symmetric fourth-order dependence channels",
         "simulator": "cluster/fam_ensemble_channel.py",
-        "status": "QUICK PROFILE RUN ON ACN116 (2026-08-02). Exact Fejer reference "
+        "status": "QUICK PROFILE RUN ON A CLUSTER NODE (2026-08-02). Exact Fejer reference "
                   "agreed with brute force to 6.6e-15; finite sample means agreed within "
                   "2.60 SE; equal-Fejer processes separated in several higher symmetric "
                   "channels; ensemble moment RMSE slopes were -0.492 and -0.465. The "
@@ -1412,7 +1412,7 @@ FAMILIES = [
         "model": "Gaussian estimator-covariance channels, support-floor sealing, and "
                  "finite-dimensional lag completion",
         "simulator": "cluster/fam_permeability.py",
-        "status": "FULL PROFILE PASSED ON ACN116 (2026-08-02). In the anisotropic "
+        "status": "FULL PROFILE PASSED ON A CLUSTER NODE (2026-08-02). In the anisotropic "
                   "two-dimensional covariance experiment, measured/predicted RMSE "
                   "ratios ranged 0.984-1.035 after the CLT controls passed. The sealing "
                   "information converged to the eta-squared law and measured information "

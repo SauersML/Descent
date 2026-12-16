@@ -2,7 +2,7 @@
 """Family simulator: SELECTION REGIMES (forward Wright-Fisher, vectorized).
 
 Run with the popgen venv:
-    /projects/standard/hsiehph/sauer354/popgenv/bin/python fam_selection.py
+    $PROJECT/popgenv/bin/python fam_selection.py
 
 WHY A FORWARD SIMULATOR
     Every member of this family is a DETERMINISTIC recursion or its fixed

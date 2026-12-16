@@ -153,8 +153,8 @@ RUNNING IT -- NOT ON A LOGIN NODE
         env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
         python3 validation/empirical/differential/cluster/fam_im_coalescent.py \
             --profile full \
-            --output /projects/standard/hsiehph/sauer354/fam_im_coalescent_<stamp>.json \
-        > /projects/standard/hsiehph/sauer354/fam_im_<stamp>.out 2>&1
+            --output $PROJECT/fam_im_coalescent_<stamp>.json \
+        > $PROJECT/fam_im_<stamp>.out 2>&1
 
   CAPTURE BOTH STREAMS. A nonzero exit from this script is a MEASUREMENT
   OUTCOME, not a crash: the report goes to stdout and the failing check names

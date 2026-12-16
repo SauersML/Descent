@@ -25,7 +25,7 @@ import tempfile
 
 # Overridable so the harness is not pinned to one person's cluster paths.
 SLIM_BIN = os.environ.get(
-    "XSIM_SLIM", "/projects/standard/hsiehph/sauer354/xsim/build/slim")
+    "XSIM_SLIM", os.path.expandvars("$PROJECT/xsim/build/slim"))
 
 GUARD = "XSIM_CE_V1"          # freshness token: present only in THIS source
 
