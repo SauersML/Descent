@@ -279,9 +279,12 @@ theorem readRisk_haplotype (s : (J → Bool) → ℝ) :
   unfold withVariant withoutVariant
   rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
   refine Finset.sum_congr (by ext ω; simp only [Finset.mem_filter]) fun ω hω ↦ ?_
-  have hh : haplotype c ω = h := (Finset.mem_filter.mp hω).2
+  have hh : haplotype c ω = h := by
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hω
+  beta_reduce
   rw [hh]
-  by_cases hV : ω ∈ V <;> simp [hV]
+  by_cases hV : ω ∈ V <;>
+    simp only [Set.indicator_apply, hV, if_true, if_false, Pi.one_apply] <;> ring
 
 /-- Predicting the variant by the share of carriers among chromosomes of the same typed
 haplotype leaves exactly the variance within haplotypes. -/
