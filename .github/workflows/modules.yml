@@ -21,6 +21,11 @@ on:
         required: false
         default: ""
 
+      threads:
+        description: "How many modules may compile at once; empty for as many as there are processors"
+        required: false
+        default: ""
+
 permissions:
   contents: read
 
@@ -31,6 +36,7 @@ jobs:
     env:
       MODULES: ${{ inputs.modules }}
       CHECKS: ${{ inputs.checks }}
+      THREADS: ${{ inputs.threads }}
     steps:
       - uses: actions/checkout@v4
 
@@ -70,11 +76,22 @@ jobs:
         if: steps.lake-deps-cache.outputs.cache-hit != 'true'
         run: lake exe cache get
 
+      # One after the other, so that a module that fails doesn't hide the verdict
+      # on the rest. Fewer threads keep the largest modules within the memory.
       - name: Build the modules
         shell: bash
         run: |
+          if [ -n "$THREADS" ]; then export LEAN_NUM_THREADS="$THREADS"; fi
           read -r -a modules <<< "$MODULES"
-          lake build "${modules[@]}"
+          red=0
+          for module in "${modules[@]}"; do
+            if lake build "$module"; then
+              echo "== $module: built"
+            else
+              echo "::error::$module does not build"; red=1
+            fi
+          done
+          exit "$red"
 
       # `#print axioms` wraps a long list over several lines, so the lines are
       # joined before the bracketed lists are read.

@@ -99,6 +99,18 @@ def IsRightTag (E : ExpFunctional Ω) (Z L R : Ω → ℝ) (a b : ℝ) (T : Ω �
   E (fun ω ↦ T ω * Z ω) = E (fun ω ↦ T ω * R ω) * b ∧
     E (fun ω ↦ T ω * L ω) = E (fun ω ↦ T ω * R ω) * (a * b)
 
+/-- The left flank is itself such a tag. -/
+theorem isLeftTag_left {E : ExpFunctional Ω} {Z L R : Ω → ℝ} {a b : ℝ}
+    (hL : E (fun ω ↦ L ω * L ω) = 1) (hLZ : E (fun ω ↦ L ω * Z ω) = a)
+    (hLR : E (fun ω ↦ L ω * R ω) = a * b) : IsLeftTag E Z L R a b L :=
+  ⟨by rw [hLZ, hL, one_mul], by rw [hLR, hL, one_mul]⟩
+
+/-- The right flank is itself such a tag. -/
+theorem isRightTag_right {E : ExpFunctional Ω} {Z L R : Ω → ℝ} {a b : ℝ}
+    (hR : E (fun ω ↦ R ω * R ω) = 1) (hRZ : E (fun ω ↦ R ω * Z ω) = b)
+    (hRL : E (fun ω ↦ R ω * L ω) = a * b) : IsRightTag E Z L R a b R :=
+  ⟨by rw [hRZ, hR, one_mul], by rw [hRL, hR, one_mul]⟩
+
 /-- Weight of the left flank in the best linear prediction from both flanks. -/
 def leftWeight (a b : ℝ) : ℝ := a * (1 - b ^ 2) / (1 - a ^ 2 * b ^ 2)
 
@@ -152,14 +164,12 @@ theorem flanks_attain (hZ : E (fun ω ↦ Z ω * Z ω) = 1) (hL : E (fun ω ↦ 
     (hab : a ^ 2 * b ^ 2 ≠ 1) :
     E (fun ω ↦ flankResidual Z L R a b ω ^ 2) = untaggedByFlanks (a ^ 2) (b ^ 2) := by
   have hleft : E (fun ω ↦ L ω * flankResidual Z L R a b ω) = 0 :=
-    flankResidual_orthogonal E Z L R L hab (Or.inl ⟨by rw [hLZ, hL, one_mul],
-      by rw [hLR, hL, one_mul]⟩)
+    flankResidual_orthogonal E Z L R L hab (Or.inl (isLeftTag_left hL hLZ hLR))
   have hRL : E (fun ω ↦ R ω * L ω) = a * b := by
     rw [← hLR]
     exact congrArg E (funext fun ω ↦ mul_comm _ _)
   have hright : E (fun ω ↦ R ω * flankResidual Z L R a b ω) = 0 :=
-    flankResidual_orthogonal E Z L R R hab (Or.inr ⟨by rw [hRZ, hR, one_mul],
-      by rw [hRL, hR, one_mul]⟩)
+    flankResidual_orthogonal E Z L R R hab (Or.inr (isRightTag_right hR hRZ hRL))
   have hsquare : (fun ω ↦ flankResidual Z L R a b ω ^ 2)
       = (fun ω ↦ Z ω * flankResidual Z L R a b ω)
         - (leftWeight a b) • (fun ω ↦ L ω * flankResidual Z L R a b ω)
@@ -197,11 +207,9 @@ theorem flanks_screen_farther_tags {J : Type*} [Fintype J] [DecidableEq J]
     rw [← hLR]
     exact congrArg E (funext fun ω ↦ mul_comm _ _)
   have hleft : E (fun ω ↦ L ω * res ω) = 0 :=
-    flankResidual_orthogonal E Z L R L hab (Or.inl ⟨by rw [hLZ, hL, one_mul],
-      by rw [hLR, hL, one_mul]⟩)
+    flankResidual_orthogonal E Z L R L hab (Or.inl (isLeftTag_left hL hLZ hLR))
   have hright : E (fun ω ↦ R ω * res ω) = 0 :=
-    flankResidual_orthogonal E Z L R R hab (Or.inr ⟨by rw [hRZ, hR, one_mul],
-      by rw [hRL, hR, one_mul]⟩)
+    flankResidual_orthogonal E Z L R R hab (Or.inr (isRightTag_right hR hRZ hRL))
   have hscore : E (fun ω ↦ dot w (X ω) * res ω) = 0 := by
     rw [TransportCoordinates.crossMoment_dot]
     have hzero : TransportCoordinates.crossMomentVector E X res = 0 := by
