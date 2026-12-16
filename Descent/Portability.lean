@@ -220,6 +220,7 @@ import Descent.Portability.MarginalTurnoverRegion
 import Descent.Portability.TransportCoordinates
 import Descent.Portability.ResidualGeneticRepair
 import Descent.Portability.NestedInformationGain
+import Descent.Portability.AddedVariantGain
 import Descent.Portability.MarginalAnchor
 import Descent.Portability.ProbitAnchor
 import Descent.Portability.GaussianAnchor
