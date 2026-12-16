@@ -44,12 +44,15 @@ on both mutations sharing a branch.
 * `integral_untagged_eq`: averaged over the positions of the flanks the untagged share is
   `expectedUntagged k = ∑ₙ (k / ((k + n) (k + n + 1)))²` with the single number
   `k = m / (2 r t) = μ ℓ / (2 r t)`.
+* `expectedUntagged_eq`: in closed form it is `2 k² ψ₁(k) - 2 k - 1`, with
+  `ψ₁(k) = ∑ₙ 1 / (k + n)²` the trigamma function.
 * `expectedUntagged_mem_Icc`: `1 / (k + 1)² ≤ expectedUntagged k ≤ 1 / (k + 1)`.  The upper
   end is the untagged share with a tag on one side only (`integral_flank_zero`).
 
 Variants on other branches are left out.  They can only improve a linear prediction, so
-within this model `expectedUntagged` is a ceiling on the mean untagged share.  For a variant
-that arose more than once see `RecurrentVariantTags`.
+within this model `expectedUntagged` is a ceiling on the mean untagged share, and in regions
+of high recombination a loose one.  `HaplotypeTags` says what all typed sites can do
+together.  For a variant that arose more than once see `RecurrentVariantTags`.
 
 VanLiere and Rosenberg (2008), Theoretical Population Biology 74:130-137, bound `r²` by the
 two allele frequencies.  That bound is `1` for a same-branch tag, which is why the race and
@@ -301,6 +304,46 @@ theorem expectedUntagged_mem_Icc {k : ℝ} (hk : 0 < k) :
       exact mul_le_mul_of_nonneg_right (raceWeight_le_zero hk n) (raceWeight_nonneg hk n)
     rw [tsum_mul_left, (hasSum_raceWeight hk).tsum_eq, mul_one, raceWeight_zero hk] at hbound
     exact hbound
+
+theorem share_mul_share {k : ℝ} (n : ℕ) :
+    k / (k + n) * (k / (k + (n + 1 : ℕ))) = k * raceWeight k n := by
+  unfold raceWeight
+  push_cast
+  rw [div_mul_div_comm, ← add_assoc, mul_div_assoc]
+
+theorem summable_share_sq {k : ℝ} (hk : 0 < k) :
+    Summable fun n : ℕ ↦ (k / (k + n)) ^ 2 := by
+  rw [← summable_nat_add_iff 1]
+  refine Summable.of_nonneg_of_le (fun n ↦ sq_nonneg _) (fun n ↦ ?_)
+    ((hasSum_raceWeight hk).summable.mul_left k)
+  show (k / (k + ((n + 1 : ℕ) : ℝ))) ^ 2 ≤ k * raceWeight k n
+  rw [← share_mul_share n, pow_two]
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  apply div_le_div_of_nonneg_left hk.le (by positivity)
+  push_cast
+  linarith
+
+/-- **The race in closed form.**  `∑ₙ (k / (k + n))²` is `k² ψ₁(k)`, with `ψ₁` the trigamma
+function, so the mean untagged share is `2 k² ψ₁(k) - 2 k - 1`. -/
+theorem expectedUntagged_eq {k : ℝ} (hk : 0 < k) :
+    expectedUntagged k = 2 * ∑' n : ℕ, (k / (k + n)) ^ 2 - 2 * k - 1 := by
+  have hsum := summable_share_sq hk
+  have hshift : Summable fun n : ℕ ↦ (k / (k + (n + 1 : ℕ))) ^ 2 :=
+    (summable_nat_add_iff (f := fun n : ℕ ↦ (k / (k + n)) ^ 2) 1).mpr hsum
+  have hfirst := hsum.tsum_eq_zero_add
+  simp only [Nat.cast_zero, add_zero, div_self hk.ne', one_pow] at hfirst
+  have hterm : ∀ n : ℕ, raceWeight k n ^ 2
+      = (k / (k + n)) ^ 2 + (k / (k + (n + 1 : ℕ))) ^ 2 - 2 * k * raceWeight k n := by
+    intro n
+    have hprod := share_mul_share (k := k) n
+    rw [raceWeight_eq_sub hk n] at hprod ⊢
+    linear_combination (-2) * hprod
+  have hrace := hasSum_raceWeight hk
+  unfold expectedUntagged
+  simp_rw [hterm]
+  rw [(hsum.add hshift).tsum_sub (hrace.summable.mul_left (2 * k)), hsum.tsum_add hshift,
+    tsum_mul_left, hrace.tsum_eq]
+  linarith [hfirst]
 
 /-- One flank at an exponential distance with rate `m`, whose squared correlation decays at
 rate `2 s` with `s = r t`, contributes the integrand `(1 - A) A ^ n`. -/

@@ -11,3 +11,4 @@ import Descent.Portability.FlankingTags
 #print axioms Descent.Portability.FlankingTags.expectedUntagged_mem_Icc
 #print axioms Descent.Portability.FlankingTags.integral_flank_zero
 #print axioms Descent.Portability.FlankingTags.integral_untagged_eq
+#print axioms Descent.Portability.FlankingTags.expectedUntagged_eq
