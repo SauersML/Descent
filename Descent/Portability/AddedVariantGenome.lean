@@ -30,6 +30,9 @@ known which variants are causal, `hⱼ` is the mean over causal and other varian
 counts all of them.  The floor is then low for a sparse trait: these are linear scores, and
 a score that picks out the causal variants does better.
 
+`genome_gain_ge_sub` reads the floor as a difference: neighbours can cost the class at most
+`|J| τ`, that is, one person's share of the residual variance for every variant in it.
+
 `untaggedVariance_eq` writes `V` as the class's share of the variance times one minus its
 variance-weighted mean `R²`.  The weights matter: a rare variant that is badly tagged counts
 only as much as the trait's variance it carries.
@@ -125,6 +128,25 @@ theorem genome_gain_mem_Icc {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h 
           addedVariantGain_ge_untagged (hB j) hτ (hh j) (hw j) (huw j)
   · exact Finset.sum_le_sum fun j _ ↦
       addedVariantGain_le_untagged (hB j) hτ (hh j) (hw j) (huw j)
+
+/-- **What neighbours can cost.**  The total gain falls short of the untagged variance of the
+class by at most the residual variance per person for every variant in it. -/
+theorem genome_gain_ge_sub {B : ∀ j, Matrix (ι j) (ι j) ℝ} {τ : ℝ} {h : J → ℝ}
+    {u w : ∀ j, ι j → ℝ} (hB : ∀ j, (B j).PosSemidef) (hτ : 0 < τ) (hh : ∀ j, 0 ≤ h j)
+    (hw : ∀ j, B j *ᵥ w j = 0) (huw : ∀ j, u j ⬝ᵥ w j = 0) :
+    untaggedVariance h w - Fintype.card J * τ
+      ≤ ∑ j, addedVariantGain (B j) τ (h j) (u j) (w j) := by
+  refine le_trans ?_ (genome_gain_mem_Icc hB hτ hh hw huw).1
+  have hV : 0 ≤ untaggedVariance h w := Finset.sum_nonneg fun j _ ↦
+    mul_nonneg (hh j) (Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _)
+  have hc : 0 ≤ (Fintype.card J : ℝ) * τ := by positivity
+  generalize untaggedVariance h w = V at hV ⊢
+  generalize (Fintype.card J : ℝ) * τ = c at hc ⊢
+  rcases (add_nonneg hV hc).eq_or_lt with hzero | hpos
+  · rw [← hzero, div_zero]
+    linarith
+  · rw [le_div_iff₀ hpos]
+    nlinarith [sq_nonneg c]
 
 end Genome
 

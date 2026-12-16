@@ -12,3 +12,7 @@ import Descent.Portability.AddedVariantTransport
 #print axioms Descent.Portability.AddedVariantTransport.absent_variant_error
 #print axioms Descent.Portability.AddedVariantTransport.single_tag_error
 #print axioms Descent.Portability.AddedVariantTransport.tag_harms_after_halving
+#print axioms Descent.Portability.AddedVariantTransport.gain_share_target_ge_home
+#print axioms Descent.Portability.AddedVariantTransport.target_error_split
+#print axioms Descent.Portability.AddedVariantTransport.single_tag_gain_gt_iff
+#print axioms Descent.Portability.AddedVariantTransport.single_tag_gain_gt_of_weaker

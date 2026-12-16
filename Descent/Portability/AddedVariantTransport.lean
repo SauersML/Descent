@@ -24,6 +24,15 @@ linkage disequilibrium agrees with the source's.
   weights `ρ` misses the variant in the target by its untagged variance **there** plus the
   mismatch `(ρ - ρ_T)ᵀ Σ_T (ρ - ρ_T)`.  A typed variant misses it by nothing, so that sum is
   the gain, and it is at least the untagged part in the target (`gain_target_ge_untagged`).
+* `target_error_split`: with any number of people, the error of a score in the target is the
+  variant's untagged variance there times the squared error of its own effect, plus the
+  error of the effects that the tags carry there.  With
+  `AddedVariantEffect.typed_gain_ge_untagged_recovered` a typed variant therefore gains at
+  least the recovered share of its effect times its untagged variance in the target.
+* `gain_share_target_ge_home`: with many people, if tags predict the variant no better in the
+  target than in the source, the gain is at least as large a share of the variant's variance
+  there as at home.  `single_tag_gain_gt_iff` is the exact condition for one tag: unequal
+  frequencies only widen it, and it fails when the tag is the better one in the target.
 * `single_tag_error`: for one standardised tag with correlation `ρ` in the source and `ρ_T`
   in the target the sum is `1 - ρ_T² + (ρ - ρ_T)²`.
 * `tag_harms_after_halving`: after `t` further generations of recombination the tag's
@@ -112,6 +121,69 @@ theorem gain_target_ge_untagged (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z
     E.nonneg_eval _ fun ω ↦ sq_nonneg _
   linarith
 
+/-- **The larger share is in the target.**  If tags predict the variant no better in the
+target `E_T` than in the source `E_S`, then typing it gains at least as large a share of its
+variance in the target (`V_T`) as in the source (`V_S`). -/
+theorem gain_share_target_ge_home (E_S E_T : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ)
+    (ρ ρT : J → ℝ) {V_S V_T : ℝ} (hV : 0 < V_T)
+    (hT : (secondMomentMatrix E_T X).mulVec ρT
+      = TransportCoordinates.crossMomentVector E_T X z)
+    (htag : untaggedIn E_S X z ρ / V_S ≤ untaggedIn E_T X z ρT / V_T) :
+    untaggedIn E_S X z ρ / V_S ≤ expMse E_T z (linScore ρ X) / V_T :=
+  htag.trans (div_le_div_of_nonneg_right (gain_target_ge_untagged E_T X z ρ ρT hT) hV.le)
+
+/-- **The error of a score in the target, split at the variant.**  A score that misses the
+effects of the tags by `e` and the effect of the variant by `d` has mean squared error
+`d² U + (e + d ρ_T)ᵀ Σ_T (e + d ρ_T)`, with `U` the variant's untagged variance and `ρ_T` its
+tagging weights in the target.  A score without the variant has `d` equal to the effect. -/
+theorem target_error_split (E : ExpFunctional Ω) (X : Ω → J → ℝ) (z : Ω → ℝ) (ρT : J → ℝ)
+    (hT : (secondMomentMatrix E X).mulVec ρT = TransportCoordinates.crossMomentVector E X z)
+    (e : J → ℝ) (d : ℝ) :
+    E (fun ω ↦ (dot e (X ω) + d * z ω) ^ 2) = d ^ 2 * untaggedIn E X z ρT
+      + dot (fun j ↦ e j + d * ρT j)
+          ((secondMomentMatrix E X).mulVec (fun j ↦ e j + d * ρT j)) := by
+  have hscaled : (secondMomentMatrix E X).mulVec (fun j ↦ d * ρT j)
+      = TransportCoordinates.crossMomentVector E X (fun ω ↦ d * z ω) := by
+    change (secondMomentMatrix E X).mulVec (d • ρT) = _
+    rw [mulVec_smul, hT]
+    funext i
+    change d * E (fun ω ↦ X ω i * z ω) = E (fun ω ↦ X ω i * (d * z ω))
+    rw [← E.smul_eval]
+    refine congrArg E (funext fun ω ↦ ?_)
+    simp only [Pi.smul_apply, smul_eq_mul]
+    ring
+  have hdecomp := TransportCoordinates.training_risk_decomposition E X (fun ω ↦ d * z ω)
+    (fun j ↦ d * ρT j) (fun j ↦ -e j) hscaled
+  have hscore : E (fun ω ↦ (dot e (X ω) + d * z ω) ^ 2)
+      = expMse E (fun ω ↦ d * z ω) (linScore (fun j ↦ -e j) X) := by
+    unfold expMse linScore
+    refine congrArg E (funext fun ω ↦ ?_)
+    have hneg : dot (fun j ↦ -e j) (X ω) = -dot e (X ω) := by
+      simp only [dot, Core.innerSum, neg_mul, Finset.sum_neg_distrib]
+    rw [hneg]
+    ring
+  have huntagged : expMse E (fun ω ↦ d * z ω) (linScore (fun j ↦ d * ρT j) X)
+      = d ^ 2 * untaggedIn E X z ρT := by
+    unfold untaggedIn expMse linScore
+    rw [← E.smul_eval]
+    refine congrArg E (funext fun ω ↦ ?_)
+    have hscale : dot (fun j ↦ d * ρT j) (X ω) = d * dot ρT (X ω) := by
+      simp only [dot, Core.innerSum, mul_assoc, Finset.mul_sum]
+    rw [hscale]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    ring
+  have hquad : dot (fun j ↦ -e j - d * ρT j)
+        ((secondMomentMatrix E X).mulVec (fun j ↦ -e j - d * ρT j))
+      = dot (fun j ↦ e j + d * ρT j)
+        ((secondMomentMatrix E X).mulVec (fun j ↦ e j + d * ρT j)) := by
+    rw [← secondMoment_quadratic_form, ← secondMoment_quadratic_form]
+    refine congrArg E (funext fun ω ↦ ?_)
+    have hneg : dot (fun j ↦ -e j - d * ρT j) (X ω) = -dot (fun j ↦ e j + d * ρT j) (X ω) := by
+      simp only [dot, Core.innerSum, ← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun j _ ↦ by ring
+    rw [hneg, neg_sq]
+  rw [hscore, hdecomp, huntagged, hquad]
+
 /-- Where the variant is absent its tags still predict it, and add their own variance as
 noise. -/
 theorem absent_variant_error (E : ExpFunctional Ω) (X : Ω → J → ℝ) (ρ : J → ℝ) :
@@ -135,6 +207,31 @@ theorem single_tag_error (E : ExpFunctional Ω) (z x : Ω → ℝ) (ρ ρT : ℝ
     ring
   rw [hsplit, E.add_eval, E.add_eval, E.smul_eval, E.smul_eval, hz, hx, hzx]
   ring
+
+/-- **Where one tag loses more: at home or in the target.**  `κ` is the ratio, source over
+target, of the variant's standard deviation measured in those of the tag, so a tag that
+predicts the variant with standardised weight `ρ` at home does so with weight `κ ρ` in the
+target.  Typing the variant gains a larger share of its variance in the target than at home
+exactly when `ρ_T < ρ (1 + κ²) / (2 κ)`. -/
+theorem single_tag_gain_gt_iff {ρ ρT κ : ℝ} (hρ : 0 < ρ) (hκ : 0 < κ) :
+    1 - ρ ^ 2 < 1 - ρT ^ 2 + (κ * ρ - ρT) ^ 2 ↔ ρT < ρ * (1 + κ ^ 2) / (2 * κ) := by
+  rw [lt_div_iff₀ (by positivity)]
+  have hdiff : 1 - ρT ^ 2 + (κ * ρ - ρT) ^ 2 - (1 - ρ ^ 2)
+      = ρ * (ρ * (1 + κ ^ 2) - ρT * (2 * κ)) := by ring
+  constructor
+  · intro hlt
+    have hpos : 0 < ρ * (ρ * (1 + κ ^ 2) - ρT * (2 * κ)) := by linarith
+    exact sub_pos.mp ((mul_pos_iff_of_pos_left hρ).mp hpos)
+  · intro hlt
+    have hpos := mul_pos hρ (sub_pos.mpr hlt)
+    linarith
+
+/-- A tag that is weaker in the target loses more there, whatever the frequencies. -/
+theorem single_tag_gain_gt_of_weaker {ρ ρT κ : ℝ} (hρ : 0 < ρ) (hκ : 0 < κ) (hlt : ρT < ρ) :
+    1 - ρ ^ 2 < 1 - ρT ^ 2 + (κ * ρ - ρT) ^ 2 := by
+  refine (single_tag_gain_gt_iff hρ hκ).mpr (hlt.trans_le ?_)
+  rw [le_div_iff₀ (by positivity)]
+  nlinarith [mul_nonneg hρ.le (sq_nonneg (κ - 1))]
 
 /-- **When a tag starts to do harm.**  After `t` further generations the correlation of the
 tag has fallen from `ρ` to `(1 - c) ^ t ρ`.  Reading the variant through the tag is then worse

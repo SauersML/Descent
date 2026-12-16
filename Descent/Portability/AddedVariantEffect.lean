@@ -25,7 +25,9 @@ comparison rests on and what it leaves open for effects that are not Gaussian.
 * `typed_gain_ge_untagged_recovered`: for **every** joint law of effects and noise with these
   second moments, sparse laws included, the posterior-mean score with the variant beats the
   posterior-mean score without it by at least `p h L(S q)`, where `p` is the untagged part
-  `1 - R²` of the variant.
+  `1 - R²` of the variant.  `p` may be the untagged variance in **another** population than
+  the one the effects were learned in: `AddedVariantTransport.target_error_split` gives the
+  coefficients `c` for which the two scores' errors there have the form used here.
 
 In the limit of many people the gain is `h (1 - R²)`, the part of the variant's variance that
 imperfect linkage disequilibrium hides from its neighbours; de los Campos et al. (2013),
@@ -51,6 +53,7 @@ section Moments
 
 variable {Ω : Type*}
 
+omit [Fintype ι] [DecidableEq ι] in
 /-- **Second moments of the genetic value.**  Neighbour part `b` with covariance `B`, an
 uncorrelated effect `a` of variance `h` on the variant `z`: the genetic value `b + a z` has
 covariance `withVariant B h z`. -/
@@ -90,7 +93,7 @@ theorem expected_score_error (E : ExpFunctional Ω) (g ε : Ω → ι → ℝ) {
       rw [hswap, hgε j i]
     · exact hε i j
   have hrow : ∀ i, E (fun ω ↦ (g ω i - (W *ᵥ (g ω + ε ω)) i) ^ 2)
-      = ((1 - W) * K * (1 - W)ᵀ) i i + τ * (W * Wᵀ) i i := by
+      = ((1 - W) * K * (1 - W)ᵀ : Matrix ι ι ℝ) i i + τ * (W * Wᵀ) i i := by
     intro i
     have hread : (fun ω ↦ (g ω i - (W *ᵥ (g ω + ε ω)) i) ^ 2)
         = fun ω ↦ dot (Sum.elim ((1 - W) i) (-W i)) (Sum.elim (g ω) (ε ω)) ^ 2 := by
@@ -102,7 +105,7 @@ theorem expected_score_error (E : ExpFunctional Ω) (g ε : Ω → ι → ℝ) {
         Finset.sum_neg_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
         Finset.mem_univ, if_true]
       ring
-    have hleft : ((1 - W) * K * (1 - W)ᵀ) i i = (1 - W) i ⬝ᵥ (K *ᵥ (1 - W) i) := by
+    have hleft : ((1 - W) * K * (1 - W)ᵀ : Matrix ι ι ℝ) i i = (1 - W) i ⬝ᵥ (K *ᵥ (1 - W) i) := by
       rw [Matrix.mul_assoc]
       rfl
     have hright : (W * Wᵀ) i i = W i ⬝ᵥ W i := rfl
@@ -299,15 +302,17 @@ theorem integral_sq_sub_linear {a : Ω → ℝ} {y : ι → Ω → ℝ} (ha : Me
   have hint₂ : Integrable (fun ω ↦ ∑ i, ∑ j, ℓ i * (ℓ j * (y i ω * y j ω))) μ :=
     integrable_finset_sum _ fun i _ ↦ integrable_finset_sum _ fun j _ ↦
       ((hyy i j).const_mul _).const_mul _
+  have hint₀ : Integrable (fun ω ↦ a ω ^ 2 - 2 * ∑ i, ℓ i * (y i ω * a ω)) μ :=
+    ha.integrable_sq.sub hint₁
   simp_rw [hexpand]
-  rw [integral_add (ha.integrable_sq.sub hint₁) hint₂, integral_sub ha.integrable_sq hint₁,
-    integral_const_mul, integral_finset_sum _ fun i _ ↦ (hya i).const_mul _,
+  rw [integral_add hint₀ hint₂, integral_sub ha.integrable_sq hint₁,
+    integral_const_mul, integral_finset_sum _ fun i _ ↦ (hya i).const_mul (ℓ i),
     integral_finset_sum _ fun i _ ↦ integrable_finset_sum _ fun j _ ↦
-      ((hyy i j).const_mul _).const_mul _]
+      ((hyy i j).const_mul (ℓ j)).const_mul (ℓ i)]
   simp only [integral_const_mul]
   congr 1
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [integral_finset_sum _ fun j _ ↦ ((hyy i j).const_mul _).const_mul _]
+  rw [integral_finset_sum _ fun j _ ↦ ((hyy i j).const_mul (ℓ j)).const_mul (ℓ i)]
   simp only [integral_const_mul]
 
 /-- **A floor for every effect law.**  Let effects and noise have any joint law with the

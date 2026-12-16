@@ -27,7 +27,8 @@ This module solves that race.
   interval between them does.  This is the chain hypothesis of `IsLeftTag` and `IsRightTag`.
 * Same-branch mutations fall uniformly at rate `m = μ ℓ` per unit distance, with `μ` the
   mutation rate and `ℓ` the length of the branch in generations, so the nearest one on each
-  side is at an exponential distance.
+  side is at an exponential distance.  This is for sequenced cohorts, where every such
+  mutation is typed.  If only a random share `π` of them is, `μ` becomes `π μ`.
 
 The frequencies of the variant and its tags are held fixed; drift moves the realised `r²`
 around these values.  This is not a law for the average `r²` of two arbitrary loci at a
@@ -46,8 +47,9 @@ on both mutations sharing a branch.
 * `expectedUntagged_mem_Icc`: `1 / (k + 1)² ≤ expectedUntagged k ≤ 1 / (k + 1)`.  The upper
   end is the untagged share with a tag on one side only (`integral_flank_zero`).
 
-Variants on other branches are left out.  They can only improve a linear prediction, so for
-a variant that arose once `expectedUntagged` is a ceiling on the mean untagged share.
+Variants on other branches are left out.  They can only improve a linear prediction, so
+within this model `expectedUntagged` is a ceiling on the mean untagged share.  For a variant
+that arose more than once see `RecurrentVariantTags`.
 
 VanLiere and Rosenberg (2008), Theoretical Population Biology 74:130-137, bound `r²` by the
 two allele frequencies.  That bound is `1` for a same-branch tag, which is why the race and

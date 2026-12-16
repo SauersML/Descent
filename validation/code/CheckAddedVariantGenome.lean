@@ -10,3 +10,4 @@ import Descent.Portability.AddedVariantGenome
 #print axioms Descent.Portability.AddedVariantGenome.genome_gain_mem_Icc
 #print axioms Descent.Portability.AddedVariantGenome.untaggedVariance_eq
 #print axioms Descent.Portability.AddedVariantGenome.limit_gain_linked
+#print axioms Descent.Portability.AddedVariantGenome.genome_gain_ge_sub

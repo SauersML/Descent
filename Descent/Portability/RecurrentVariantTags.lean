@@ -81,7 +81,7 @@ theorem originRisk_eq (f : O → ℝ) (T : Finset O) (t : O → ℝ) (c : ℝ) :
 
 /-- **What tags of some origins can do for a recurrent variant.**  No score of the tags has a
 smaller mean squared error than `R (1 - F) / (1 - A)`, and one score attains it. -/
-theorem untaggedByOrigins_isLeast (hf : ∀ o, 0 ≤ f o) (hF : ∑ o, f o ≤ 1)
+theorem untaggedByOrigins_isLeast (hf : ∀ o, 0 ≤ f o)
     (hT : ∑ o ∈ T, f o < 1) :
     IsLeast (Set.range fun s : (O → ℝ) × ℝ ↦ originRisk f T s.1 s.2)
       (untaggedByOrigins f T) := by
