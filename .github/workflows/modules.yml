@@ -1,0 +1,104 @@
+name: Chosen modules
+
+# Builds the named Lean modules with everything they import, then runs the named
+# audit files under `validation/code/`. The full gate is `prover.yml`; this one
+# answers a smaller question in less time: do these modules compile, and which
+# axioms do they use?
+#
+#   gh workflow run modules.yml --ref BRANCH \
+#     -f modules="Descent.Portability.AnchoredTilt" -f checks="CheckAnchoredTilt"
+#
+# `modules="Descent Counterexamples ValidationShared"` builds the whole corpus.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: "Module names, separated by spaces"
+        required: true
+      checks:
+        description: "Files under validation/code, without .lean, separated by spaces"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      MODULES: ${{ inputs.modules }}
+      CHECKS: ${{ inputs.checks }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Lean toolchain
+        id: elan-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: ${{ runner.os }}-elan-${{ hashFiles('lean-toolchain') }}
+
+      - name: Install elan
+        if: steps.elan-cache.outputs.cache-hit != 'true'
+        run: curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+
+      - name: Add elan to PATH
+        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake dependencies
+        id: lake-deps-cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/packages
+          key: ${{ runner.os }}-lake-deps-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lake-deps-v1-
+
+      - name: Restore compiled project
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-descent-modules-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-descent-modules-
+            ${{ runner.os }}-descent-v1-
+
+      - name: Fetch precompiled dependencies
+        if: steps.lake-deps-cache.outputs.cache-hit != 'true'
+        run: lake exe cache get
+
+      - name: Build the modules
+        shell: bash
+        run: |
+          read -r -a modules <<< "$MODULES"
+          lake build "${modules[@]}"
+
+      # `#print axioms` wraps a long list over several lines, so the lines are
+      # joined before the bracketed lists are read.
+      - name: Audit their axioms
+        shell: bash
+        run: |
+          read -r -a checks <<< "$CHECKS"
+          for check in "${checks[@]}"; do
+            echo "== $check"
+            lake env lean "validation/code/$check.lean" | tee audit.txt
+            used=$(tr '\n' ' ' < audit.txt \
+              | { grep -oE 'axioms: \[[^]]*\]' || true; } \
+              | sed -e 's/axioms: \[//' -e 's/\]//' | tr ',' '\n' | tr -d ' ' | sort -u)
+            for axiom in $used; do
+              case "$axiom" in
+                propext|Classical.choice|Quot.sound) ;;
+                *) echo "::error::$check uses the axiom $axiom"; exit 1 ;;
+              esac
+            done
+          done
+
+      - name: Save compiled project
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-descent-modules-${{ github.run_id }}
