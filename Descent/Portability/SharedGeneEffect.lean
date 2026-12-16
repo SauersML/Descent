@@ -160,8 +160,9 @@ theorem sharedRisk_law (ha : 0 ≤ a) (hb : 0 ≤ b) (he : ∀ k, 0 < e k) (w : 
   have hg : ∀ k, b + e k ≠ 0 := fun k ↦ (add_pos_of_nonneg_of_pos hb (he k)).ne'
   have hsum : ∑ k, sharedWeights a b t e k
       = t * a / (1 + a * geneEvidence b e) * geneEvidence b e := by
-    unfold sharedWeights geneEvidence
-    rw [Finset.mul_sum]
+    unfold sharedWeights
+    rw [← Finset.mul_sum]
+    rfl
   have hterm : ∀ k, (b + e k) * w k ^ 2
       = (b + e k) * (w k - sharedWeights a b t e k) ^ 2
         + (2 * (t * a / (1 + a * geneEvidence b e)) * w k
