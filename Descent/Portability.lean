@@ -817,6 +817,9 @@ import Descent.Portability.MigrationPortabilityRemainder
 import Descent.Portability.PolygenicSelectionHistory
 import Descent.Portability.EndToEndSensitivityDecision
 import Descent.Portability.EndToEndCalibrationErrorNonclosure
+import Descent.Portability.CertificateSharpnessLimits
+import Descent.Portability.GaussianUniformLogBounds
+import Descent.Portability.ReproductiveCensusPrimitives
 
 assert_below Descent.Program
 
