@@ -820,6 +820,7 @@ import Descent.Portability.EndToEndCalibrationErrorNonclosure
 import Descent.Portability.CertificateSharpnessLimits
 import Descent.Portability.GaussianUniformLogBounds
 import Descent.Portability.ReproductiveCensusPrimitives
+import Descent.Portability.SharedGeneEffect
 
 assert_below Descent.Program
 
